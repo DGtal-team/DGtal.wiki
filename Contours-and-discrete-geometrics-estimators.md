@@ -37,4 +37,7 @@
 - Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
 
-- The concept `CGlobalGeometricEstimator` describes an object that can process a `CObject` so as to return a single `Quantity`.
+- The concept `CGlobalGeometricEstimator` describes an object that can process a `CObject` (nD) so as to return a single `Quantity`. More precisely:
+     - inner types: `Object` the type of the object, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
+     - `Quantity eval( const Object &anObject ) const` : returns the estimated quantity for the object
+     - Examples of model: geometrical moments,  circularity, ...
