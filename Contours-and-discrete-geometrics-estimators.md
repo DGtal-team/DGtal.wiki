@@ -36,3 +36,5 @@
 
 - Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
+
+- The concept `CGlobalGeometricEstimator` describes an object that can process a `CObject` so as to return a single `Quantity`.
