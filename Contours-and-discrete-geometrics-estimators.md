@@ -1,4 +1,4 @@
-- `GridCurve<KSpace>` : describes a 4-connected oriented interpixel curve, closed or open.
+- `template <typename KSpace> class GridCurve<KSpace>` : describes a 4-connected oriented interpixel curve, closed or open.
   For instance, the topological boundary of a simply connected digital shape is a closed `GridCurve`. 
   This object provides several ranges, each of them are models of `CSequence`s:
   - `PointsRange`, `CodesRange`, `LinelsRange`, `ArrowsRange`: 
@@ -21,7 +21,18 @@
 - The concept `CLocalCurveGeometricEstimator` describes an object that can process a `CSequence` so as to return `Quantity`s. More precisely, it provides:
      - inner types: `Sequence` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Sequence` should provide an inner type `ConstIterator`.
      - `void init( double h, const Sequence & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
-     - `template <typename OutputIterator> void eval( Sequence::ConstIterator itb, Sequence::ConstIterator  ite, OutputIterator itw )` : writes estimated quantities from positions `itb` till `ite` excluded on the output with `*itw++`.
-     - `Quantity eval( Sequence::ConstIterator it)` : returns the estimated quantity at position `it`.
- 
+     - `template <typename OutputIterator> void eval( Sequence::ConstIterator itb, Sequence::ConstIterator  ite, OutputIterator itw ) const` : writes estimated quantities from positions `itb` till `ite` excluded on the output with `*itw++`.
+     - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
+
+- We think to provide a rather generic class for building geometric estimators from models of `SegmentComputer`. For instance, given a SegmentComputer and a functor on SegmentComputer, we may provide an estimator which returns the functor value of the most centered segment. The class should be written as
+  `template <typename SegmentComputer, typename SegmentComputerFunctor>
+   class MostCenteredMaximalSegmentEstimator`, where
+     - `SegmentComputer` is a standard model of `CSegmentComputer` 
+     - `SegmentComputerFunctor` has
+         - inner type `Value`.
+         - `Value operator()( const SegmentComputer & sc )`
+     - inner type `Segment` is `SegmentComputer::Segment`
+     - inner type `Quantity` is `SegmentComputerFunctor::Value`
+
+- Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
