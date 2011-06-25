@@ -37,6 +37,11 @@
 - Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
 
+- The concept `CGlobalCurveGeometricEstimator` describes an object that can process a `CSequence` so as to return a single `Quantity`. More precisely:
+     - inner types: `Sequence` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
+      - `template <typename OutputIterator> Quantity eval( Sequence::ConstIterator itb, Sequence::ConstIterator  ite, OutputIterator itw ) const` : returns the Quantity from positions `itb` till `ite` excluded on the output with `*itw++`.
+     - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
+
 - The concept `CGlobalGeometricEstimator` describes an object that can process a `CObject` (nD) so as to return a single `Quantity`. More precisely:
      - inner types: `Object` the type of the object, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
      - `Quantity eval( const Object &anObject ) const` : returns the estimated quantity for the object
