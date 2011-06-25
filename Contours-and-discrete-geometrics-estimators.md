@@ -45,6 +45,6 @@
 
 - The concept `CGlobalGeometricEstimator` describes an object that can process a `CDigitalSet`or a `CObject` (don't know if there exist topology dependent global geometric estimators) so as to return a single `Quantity`. More precisely:
      - inner types: `Set` or `Object` the type of the object, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
-     - `void init( double h, const Sequence & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
-     - `Quantity eval( const Object &anObject ) const` : returns the estimated quantity for the object
+     - `void init( double h, const Set & s)` : called once, `h` is the grid step, `s` describes the set to process.
+  - `Quantity eval( ) const` : returns the estimated quantity for the object
      - Examples of model: geometrical moments,  circularity, ...
