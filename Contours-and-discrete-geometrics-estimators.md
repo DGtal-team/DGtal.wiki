@@ -54,13 +54,13 @@
 
 ## Estimators
 
-- The concept `CLocalCurveGeometricEstimator` describes an object that can process a `CRange` so as to return `Quantity`s. More precisely, it provides:
-     - inner types: `Range` the type of the range, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
+- The concept `CLocalCurveGeometricEstimator` describes an object that can process a range so as to return one estimated quantity for each element of the range (or a given subrange). More precisely, it provides:
+     - inner types: `Range` a model of `CRange`, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
      - `void init( double h, const Range & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
      - `template <typename OutputIterator> void eval( Range::ConstIterator itb, Range::ConstIterator  ite, OutputIterator itw ) const` : writes estimated quantities from positions `itb` till `ite` excluded on the output with `*itw++`.
      - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
 
-- We think to provide a rather generic class for building geometric estimators from models of `SegmentComputer`. For instance, given a SegmentComputer and a functor on SegmentComputer, we may provide an estimator which returns the functor value of the most centered segment. The class should be written as
+- We think to provide a rather generic class for building geometric estimators from models of `CSegmentComputer`. For instance, given a SegmentComputer and a functor on SegmentComputer, we may provide an estimator which returns the functor value of the most centered segment. The class should be written as
   `template <typename Range, typename SegmentComputer, typename SegmentComputerFunctor>
    class MostCenteredMaximalSegmentEstimator`, where
      - `Range` is a model of `CRange`
@@ -76,6 +76,18 @@
 
 - Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
+- When computing the 'true' geometrical quantities from an implicite shape for comparison, we return one quantity for each element of the range so that we also think about providing a generic class to get true values from implicite shapes. The class should be written as
+  `template <typename Range, typename ImpliciteShape, typename ImliciteShapeFunctor>
+   class TrueEstimator`, where
+     - `Range` is a model of `CRange`
+     - `ImpliciteShape` is a model of `CImpliciteShape` 
+     - `ImliciteShapeFunctor` has
+         - inner type `Value`.
+         - `Value operator()( const ImpliciteShape & sc )`
+     - inner types: `Range` (is template parameter `Range`), `Quantity` (is `SegmentComputerFunctor::Value`)
+     - `void init( double h, const Range & s, bool closed )` 
+     - `template <typename OutputIterator> void eval( Range::ConstIterator itb, Range::ConstIterator  ite, OutputIterator itw ) const` 
+     - `Quantity eval( Range::ConstIterator it) const` 
 
 - The concept `CGlobalCurveGeometricEstimator` describes an object that can process a `CRange` so as to return a single `Quantity`. More precisely:
      - inner types: `Range` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
