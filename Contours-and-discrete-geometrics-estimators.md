@@ -1,4 +1,34 @@
-Note: `CSequence` is called now `CRange`
+
+## Preliminaries
+
+
+- The concept `CRange`(Note: `CSequence` is called now `CRange`) describes a sequence of elements (the order matters) and provides: 
+   - inner type: `ConstIterator`, a STL bidirectionnal const_iterator
+   - `begin(): ConstIterator`
+   - `end(): ConstIterator`
+
+- The concept `CSegment` describes a subrange for which a given predicate is true. Moreover, the predicate has to be true for any subrange of any segment. We do not precise further this concept because we focus on their detection along ranges. 
+
+- (Incremental) detection algorithms should verify the concept `CSegmentComputer<typename ConstIterator>` 
+  - inner types:
+      - `ConstIterator` (is the template parameter `ConstIterator`).
+      - `Self`, defined as `SegmentComputer<typename ConstIterator>`.
+      - `Reverse`, defined as `SegmentComputer<typename std::reverse_iterator<ConstIterator> >`.
+  - in addition to the default and copy constructors, it should also define the following methods :
+      - `void init ( const ConstIterator& it )` : initialize the algorithm from one element.
+      - `bool extend ( const ConstIterator& it )` : extend the current segment to the next element and return TRUE if it is possible, FALSE otherwise.
+
+- Note that the input parameters are iterators (and not elements) to be able to scan all the visited elements if it is necessary in the detection algorithm. Moreover, when passed as input parameters, iterators are assumed to have been incremented and their validity is assumed to have been checked because the detection algorithm does not care about how the end of the range has to be processed. 
+
+- The concept `CDecomposition<typename Range, typename SegmentComputer>` describes an object that covers a model of `CRange` into segments detected thanks to a model of `CSegmentComputer`. More precisely, it provides:
+  - an inner type `SegmentIterator` :
+      - default and copy constructors
+      - dereference operator: return an instance of a model of CSegmentComputer.
+      - `getBack()`, `getFront()`: return iterators on the range, respectively, at the first element and the past-the-end element of the segment.
+      - `intersectPrevious()`, `intersectNext()`: return TRUE if the current segment intersects, respectively, the previous and the next one (when they exist), FALSE otherwise.
+  - `void init(const Range & r, const SegmentComputer s, bool closed)` : called once, r describes the range to process, s is the detection algorithm, closed tells what to do when arriving at r.end().
+
+## Grid curve, the class that provides the ranges: 
 
 - `template <typename KSpace> class GridCurve<KSpace>` : describes a 4-connected oriented interpixel curve, closed or open.
   For instance, the topological boundary of a simply connected digital shape is a closed `GridCurve`. 
@@ -23,6 +53,7 @@ Note: `CSequence` is called now `CRange`
     It returns the center of the two pixels incident to the successive linels as a
     `std::pair<KSpace::Space::Point,KSpace::Space::Point>`
 
+## Estimators
 
 - The concept `CLocalCurveGeometricEstimator` describes an object that can process a `CRange` so as to return `Quantity`s. More precisely, it provides:
      - inner types: `Range` the type of the range, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
