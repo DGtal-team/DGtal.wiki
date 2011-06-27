@@ -31,13 +31,14 @@ Note: `CSequence` is called now `CRange`
      - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
 
 - We think to provide a rather generic class for building geometric estimators from models of `SegmentComputer`. For instance, given a SegmentComputer and a functor on SegmentComputer, we may provide an estimator which returns the functor value of the most centered segment. The class should be written as
-  `template <typename SegmentComputer, typename SegmentComputerFunctor>
+  `template <typename Range, typename SegmentComputer, typename SegmentComputerFunctor>
    class MostCenteredMaximalSegmentEstimator`, where
+     - `Range` is a model of `CRange`
      - `SegmentComputer` is a standard model of `CSegmentComputer` 
      - `SegmentComputerFunctor` has
          - inner type `Value`.
          - `Value operator()( const SegmentComputer & sc )`
-     - inner types: `Range`, `Quantity` (is `SegmentComputerFunctor::Value`)
+     - inner types: `Range` (is template parameter `Range`), `Quantity` (is `SegmentComputerFunctor::Value`)
      - `void init( double h, const Range & s, bool closed )` 
      - `template <typename OutputIterator> void eval( Range::ConstIterator itb, Range::ConstIterator  ite, OutputIterator itw ) const` 
      - `Quantity eval( Range::ConstIterator it) const` 
