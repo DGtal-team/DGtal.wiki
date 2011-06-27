@@ -1,4 +1,3 @@
-
 ## Preliminaries
 
 
@@ -24,7 +23,7 @@
   - an inner type `SegmentIterator` :
       - default and copy constructors
       - dereference operator: return an instance of a model of CSegmentComputer.
-      - `getBack()`, `getFront()`: return iterators on the range, respectively, at the first element and the past-the-end element of the segment.
+      - `getBack()`, `getFront()`: return iterators on the range, respectively, at the first element and one-past-the-end element of the segment.
       - `intersectPrevious()`, `intersectNext()`: return TRUE if the current segment intersects, respectively, the previous and the next one (when they exist), FALSE otherwise.
   - `void init(const Range & r, const SegmentComputer s, bool closed)` : called once, r describes the range to process, s is the detection algorithm, closed tells what to do when arriving at r.end().
 
