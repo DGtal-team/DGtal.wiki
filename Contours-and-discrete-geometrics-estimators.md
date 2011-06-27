@@ -1,6 +1,8 @@
+Note: `CSequence` is called now `CRange`
+
 - `template <typename KSpace> class GridCurve<KSpace>` : describes a 4-connected oriented interpixel curve, closed or open.
   For instance, the topological boundary of a simply connected digital shape is a closed `GridCurve`. 
-  This object provides several ranges, each of them are models of `CSequence`s:
+  This object provides several ranges, each of them are models of `CRange`:
   - `PointsRange`, `CodesRange`, `LinelsRange`, `ArrowsRange`: 
         Each of them provides the following types/methods:
         - inner type = `ConstIterator` 
@@ -17,11 +19,15 @@
     It returns the successive arrows corresponding to linels as a
     `std::pair<KSpace::Space::Point,KSpace::Space::Vector>`
     where the point describes the coordinates of the pointel and the vector stands for the displacement.
+  - `ConstraintsRange`: the ConstIterator is a model of `CConstIteratorOnConstraints<KSpace::Space>`
+    It returns the center of the two pixels incident to the successive linels as a
+    `std::pair<KSpace::Space::Point,KSpace::Space::Point>`
 
-- The concept `CLocalCurveGeometricEstimator` describes an object that can process a `CSequence` so as to return `Quantity`s. More precisely, it provides:
-     - inner types: `Sequence` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Sequence` should provide an inner type `ConstIterator`.
-     - `void init( double h, const Sequence & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
-     - `template <typename OutputIterator> void eval( Sequence::ConstIterator itb, Sequence::ConstIterator  ite, OutputIterator itw ) const` : writes estimated quantities from positions `itb` till `ite` excluded on the output with `*itw++`.
+
+- The concept `CLocalCurveGeometricEstimator` describes an object that can process a `CRange` so as to return `Quantity`s. More precisely, it provides:
+     - inner types: `Range` the type of the range, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
+     - `void init( double h, const Range & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
+     - `template <typename OutputIterator> void eval( Range::ConstIterator itb, Range::ConstIterator  ite, OutputIterator itw ) const` : writes estimated quantities from positions `itb` till `ite` excluded on the output with `*itw++`.
      - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
 
 - We think to provide a rather generic class for building geometric estimators from models of `SegmentComputer`. For instance, given a SegmentComputer and a functor on SegmentComputer, we may provide an estimator which returns the functor value of the most centered segment. The class should be written as
@@ -31,17 +37,20 @@
      - `SegmentComputerFunctor` has
          - inner type `Value`.
          - `Value operator()( const SegmentComputer & sc )`
-     - inner type `Segment` is `SegmentComputer::Segment`
-     - inner type `Quantity` is `SegmentComputerFunctor::Value`
+     - inner types: `Range`, `Quantity` (is `SegmentComputerFunctor::Value`)
+     - `void init( double h, const Range & s, bool closed )` 
+     - `template <typename OutputIterator> void eval( Range::ConstIterator itb, Range::ConstIterator  ite, OutputIterator itw ) const` 
+     - `Quantity eval( Range::ConstIterator it) const` 
+
 
 - Similarly, we could provide a lambda-Maximal Segment estimator built similarly from maximal segments.
 
 
-- The concept `CGlobalCurveGeometricEstimator` describes an object that can process a `CSequence` so as to return a single `Quantity`. More precisely:
-     - inner types: `Sequence` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
-     - `void init( double h, const Sequence & s, bool closed )` : called once, `h` is the grid step, `s` describes the piece to process, `closed` tells what to do when arriving at `s.end()`.
-     - `template <typename OutputIterator> Quantity eval( Sequence::ConstIterator itb, Sequence::ConstIterator  ite, OutputIterator itw ) const` : returns the Quantity from positions `itb` till `ite` excluded on the output with `*itw++`.
-     - `Quantity eval( Sequence::ConstIterator it) const` : returns the estimated quantity at position `it`.
+- The concept `CGlobalCurveGeometricEstimator` describes an object that can process a `CRange` so as to return a single `Quantity`. More precisely:
+     - inner types: `Range` the type of the sequence or range, `Quantity` the type of the estimated quantity. Note that `Range` should provide an inner type `ConstIterator`.
+     - `void init( double h, const Range & s, bool closed )` : called once, `h` is the grid step, `s` describes the range to process, `closed` tells what to do when arriving at `s.end()`.
+     - `Quantity eval( ) const` : returns the estimated quantity for the range.
+     - Examples of model: length by MLP,FP, greedy DSSs segmentation. 
 
 - The concept `CGlobalGeometricEstimator` describes an object that can process a `CDigitalSet`or a `CObject` (don't know if there exist topology dependent global geometric estimators) so as to return a single `Quantity`. More precisely:
      - inner types: `Set` or `Object` the type of the object, `Quantity` the type of the estimated quantity. Note that `Object` should provide an inner type `ConstIterator`.
