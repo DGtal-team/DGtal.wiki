@@ -7,3 +7,5 @@
 - autres pavages réguliers: 
   - hexagones ?
   - modèle de grille isothétique irrégulière ?
+- distances discrètes
+
