@@ -1,14 +1,10 @@
 * A `DigitalSurface` represents a set of surfels (n-1 cells) which are connected through an adjacency relation. The digital surface has an orientation. The `DigitalSurface` lies in some cellular grid space KSpace.
-
 * DigitalSurfaces may appear in different context: 
   - as the boundary of a digital object
   - as a set of signed surfels
   - as a connected boundary of some implicitly defined shape.
-
 * Therefore, DigitalSurfaces have several containers, which satisfy the concept `CDigitalSurfaceContainer`. 
-
 * A `DigitalSurface` references smartly its container so as to be "light". 
-
 * `DigitalSurface<DigitalSurfaceContainer>` is a proxy class to a `DigitalSurfaceContainer` with:
   - constructors: default, copy, const DigitalSurfaceContainer & (copied), DigitalContainer* (acquired).
   - data `CowPtr<DigitalSurfaceContainer>`
@@ -16,8 +12,6 @@
   - inner type Cell, SCell deduits du conteneur
   - a model of CGraph (Vertex, etc)
   - ...
-
-
 * A `CDigitalSurfaceContainer` is a concept:
   + inner types:
     - KSpace: specifies the cellular space in which the digital surface is embedded.
