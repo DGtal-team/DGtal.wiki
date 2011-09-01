@@ -32,18 +32,18 @@
     + data (just for information, not required)
         - `const KSpace & mySpace`
 * A DigitalSurfaceTracker is defined through the concept CDigitalSurfaceTracker
-  + inner types:
-    - `DigitalSurfaceContainer`
-    - `Surfel`
-  + methods:
-    - copy constructor
-    - `surface() const` : `DigitalSurfaceContainer &`
-    - `current() const` : `Surfel`
-    - `orthDir() const` : `Direction` orthogonal direction to current surfel.
-    - `move( const Surfel & s )` : moves the tracker to the given valid surfel ( Pre-cond `surface().isInside( s )` )
-    - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0). the returned value is n=1-3, n being the nth follower.
-  + models:
-    - ObjectBoundaryTracker, ImplicitSurfaceTracker, ExplicitSurfaceTracker
+    + inner types:
+        - `DigitalSurfaceContainer`
+        - `Surfel`
+    + methods:
+        - copy constructor
+        - `surface() const` : `DigitalSurfaceContainer &`
+        - `current() const` : `Surfel`
+        - `orthDir() const` : `Direction` orthogonal direction to current surfel.
+        - `move( const Surfel & s )` : moves the tracker to the given valid surfel ( Pre-cond `surface().isInside( s )` )
+        - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0). the returned value is n=1-3, n being the nth follower.
+    + models:
+        - ObjectBoundaryTracker, ImplicitSurfaceTracker, ExplicitSurfaceTracker
 
     
 
