@@ -4,6 +4,7 @@
    + parametrized by types `Domain` and `Value`
    + Should have inner Iterators (so called built-in iterators)
    + Constructed from an instance of domain
+      - `ImageContainer(const Domain &)`
    + Accessors/Mutator of image value given
       - `Domain::Point`
       - `Domain::ConstIterator`
