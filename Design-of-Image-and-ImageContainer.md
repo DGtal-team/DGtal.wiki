@@ -2,7 +2,8 @@
 * `Image` may appear in different context: 
     - as classical representation of images as functions [0...n]^d -> Value
     - as the result of an IO image file reader
- 
+    - ...
+
 * `Images` have several containers, which satisfy the concept `CImageContainer`. 
 * An `Image` references smartly its container so as to be "light". 
 * `Image<TImageContainer>` is a proxy class to a `ImageContainer` with:
@@ -14,6 +15,7 @@
 
     + methods
         - constructors: default, copy, const ImageContainer & (copied), ImageContainer* (acquired).
+        - Accessors/mutators copied from ImageContainer (proxy)
         - `container() const` and `container()` : return a (const or not) ImageContainer&
         - `begin() const`, `end() const` : wrappers to container methods.
         - Contains a mechanism to expose 1D slices iterators: specialized structure that will with between built-in 1D slice iterator of the container and Domain 1D slice iterator (subrange) (according to `IsSeparableTag` type)
