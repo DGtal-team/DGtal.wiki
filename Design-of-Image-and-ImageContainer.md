@@ -18,7 +18,7 @@
         - constructors: default, copy, const ImageContainer & (copied), ImageContainer* (acquired).
         - Accessors/mutators copied from ImageContainer (proxy)
         - `container() const` and `container()` : return a (const or not) ImageContainer&
-        - `begin() const`, `end() const` : wrappers to container methods.
+        - `begin() const`, `end() const` `rbegin() const`, `rend() const` : wrappers to container methods (requirement since model of `CRange`).
         - Contains a mechanism to expose 1D slices iterators: specialized structure that will with between built-in 1D slice iterator of the container and Domain 1D slice iterator (subrange) (according to `IsSeparableTag` type)
 
     + data
