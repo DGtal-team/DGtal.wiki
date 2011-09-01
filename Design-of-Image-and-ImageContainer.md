@@ -18,7 +18,7 @@
         - constructors: default, copy, const ImageContainer & (copied), ImageContainer* (acquired).
         - Accessors/mutators copied from ImageContainer (proxy)
         - `container() const` and `container()` : return a (const or not) ImageContainer&
-        - `begin() const`, `end() const` `rbegin() const`, `rend() const` : wrappers to container methods (requirement since model of `CRange`).
+        - `begin() const`, `end() const` `rbegin() const`, `rend() const` : wrappers to container methods (requirement since model of `CConstRange`).
         - Contains a mechanism to expose 1D slices iterators: specialized structure that will with between built-in 1D slice iterator of the container and Domain 1D slice iterator (subrange) (according to `IsSeparableTag` type)
 
     + data
@@ -34,10 +34,7 @@
     + methods:
         - `setValue()`: from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
         - `operator()( pos, value )` : `Value` with pos from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
-        - `begin() const` : `ConstIterator`
-        - `end() const` : `ConstIterator`
-        - `begin() ` : `Iterator`
-        - `end()` : `Iterator`
+        - `begin(), end(), rbegin(), end()  : since refinement of `CRange`
     + models:
         - ImageContainerBySTLVector
         - ImageContainerBySTLMap
