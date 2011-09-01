@@ -9,7 +9,7 @@
 
 - A `DigitalSurface` references smartly its container so as to be "light". 
 
-- `DigitalSurface<DigitalSurfaceContainer>` is a class with:
+- `DigitalSurface<DigitalSurfaceContainer>` is a proxy class to a `DigitalSurfaceContainer` with:
   - constructors: default, copy, const DigitalSurfaceContainer & (copied), DigitalContainer* (acquired).
   - data `CowPtr<DigitalSurfaceContainer>`
   - inner type KSpace: == `DigitalSurfaceContainer::KSpace`
@@ -25,13 +25,18 @@
     - Surfel : must be SCell compatible (generally SCell itself).
     - `SurfelConstIterator`: iterator for visiting all surfels. 
     - `DigitalSurfaceTracker`: tracker for visiting surface.
-    - 
 
   - methods:
     - `space() const`: `const KSpace &`
     - `isInside( SCell& )` : bool
     - `begin() const` : `SurfelConstIterator`
     - `end() const` : `SurfelConstIterator`
+
+  - models:
+    - ObjectBoundary: the digital surface is defined as the boundary of a digital object.
+    - ImplicitDigitalSurface: the digital surface is defined with a Surfel and a PointPredicate. It is connected.
+    - ExplicitDigitalSurface: the digital surface is defined as a set of `Surfel`s.
+    - ...
 
   - data (just for information, not required)
     - `const KSpace & mySpace`
@@ -40,14 +45,17 @@
   - inner types:
     - `DigitalSurfaceContainer`
     - `Surfel`
-    - `KSpace`
 
   - methods:
     - copy constructor
     - `surface() const` : `DigitalSurfaceContainer &`
     - `current() const` : `Surfel`
+    - `orthDir() const` : `Direction` orthogonal direction to current surfel.
     - `move( const Surfel & s )` : moves the tracker to the given valid surfel ( Pre-cond `surface().isInside( s )` )
-    - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0).
+    - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0). the returned value is n=1-3, n being the nth follower.
+
+  - models:
+    - ObjectBoundaryTracker, ImplicitSurfaceTracker, ExplicitSurfaceTracker
 
     
 
