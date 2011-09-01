@@ -25,19 +25,16 @@
     - Surfel : must be SCell compatible (generally SCell itself).
     - `SurfelConstIterator`: iterator for visiting all surfels. 
     - `DigitalSurfaceTracker`: tracker for visiting surface.
-
   + methods:
     - `space() const`: `const KSpace &`
     - `isInside( SCell& )` : bool
     - `begin() const` : `SurfelConstIterator`
     - `end() const` : `SurfelConstIterator`
-
   + models:
     - ObjectBoundary: the digital surface is defined as the boundary of a digital object.
     - ImplicitDigitalSurface: the digital surface is defined with a Surfel and a PointPredicate. It is connected.
     - ExplicitDigitalSurface: the digital surface is defined as a set of `Surfel`s.
     - ...
-
   + data (just for information, not required)
     - `const KSpace & mySpace`
 
@@ -45,7 +42,6 @@
   + inner types:
     - `DigitalSurfaceContainer`
     - `Surfel`
-
   + methods:
     - copy constructor
     - `surface() const` : `DigitalSurfaceContainer &`
@@ -53,7 +49,6 @@
     - `orthDir() const` : `Direction` orthogonal direction to current surfel.
     - `move( const Surfel & s )` : moves the tracker to the given valid surfel ( Pre-cond `surface().isInside( s )` )
     - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0). the returned value is n=1-3, n being the nth follower.
-
   + models:
     - ObjectBoundaryTracker, ImplicitSurfaceTracker, ExplicitSurfaceTracker
 
