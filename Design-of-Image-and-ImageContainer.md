@@ -1,15 +1,50 @@
-# ImageContainers
+* An `Image` represents an association between domain points and values. The `Image` lies in a `Domain`
+* `Image` may appear in different context: 
+    - as classical representation of images as functions [0...n]^d -> Value
+    - as the result of an IO image file reader
+ 
+* `Images` have several containers, which satisfy the concept `CImageContainer`. 
+* An `Image` references smartly its container so as to be "light". 
+* `Image<TImageContainer>` is a proxy class to a `ImageContainer` with:
+    + inner types:
+        - Self
+        - `ImageContainer`
+        - Domain, Point, Value provided by the container
+        - ConstIterator: iterator for visiting (provided by the container, or copied)
 
-* `CImageContainer`: models such that
-   + parametrized by types `Domain` and `Value`
-   + Should have inner Iterators (so called built-in iterators)
-   + Constructed from an instance of domain
-      - `ImageContainer(const Domain &)`
-   + Accessors/Mutator of image value given
-      - `Domain::Point`
-      - `Domain::ConstIterator`
-      - Built-in Iterators
-   + must have an inner type `IsSeparableTag`
+    + methods
+        - constructors: default, copy, const ImageContainer & (copied), ImageContainer* (acquired).
+        - `container() const` and `container()` : return a (const or not) ImageContainer&
+        - `begin() const`, `end() const` : wrappers to container methods.
+
+    + data
+        - `CowPtr<ImageContainer>`
+
+* A `CImageContainer` is a concept:
+    + inner types:
+        - Domain: specifies the digital domain in which the imager is embedded.
+        - Value : type of image values
+        - `IsSeparableTag`
+        - `ConstIterator` & `Iterator`: built-in iterators to visit all pixels 
+    + methods:
+        - `setValue()`: from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
+        - `operator()( pos, value )` : `Value` with pos from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
+        - `begin() const` : `ConstIterator`
+        - `end() const` : `ConstIterator`
+        - `begin() ` : `Iterator`
+        - `end()` : `Iterator`
+    + models:
+        - ImageContainerBySTLVector
+        - ImageContainerBySTLMap
+        - TiledImageContainer ? 
+        - ...
+* `CSeparableImageContainer`: models such that
+   + Refinement of `CImageContainer`
+   + Contains built-in iterators on 1D slices of the Domain 
+   + `typedef IsSeparableTag DGtal::TagTrue;`
+
+
+#deprecated
 
 * `CSeparableImageContainer`: models such that
    + Refinement of `CImageContainer`
