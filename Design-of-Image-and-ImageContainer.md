@@ -31,3 +31,8 @@
    + Contains a mechanism to expose 1D slices iterators: specilized structure that will swith between built-in 1D slice iterator of the container and Domain 1D slice iterator (subrange) (according to `IsSeparableTag` type)
   
 
+* `CTiledImage`: Refinement of CImage
+    + implement a mechanism to decompose the domain (so called **global domain**) into subdomains (so called **local domains**) with associated ImageContainers.
+    + When accessing to a data we have an identification of the corresponding local domain, if the **data
+
+
