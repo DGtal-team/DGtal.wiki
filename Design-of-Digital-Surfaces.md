@@ -5,25 +5,35 @@
     - as a connected boundary of some implicitly defined shape.
 * Therefore, DigitalSurfaces have several containers, which satisfy the concept `CDigitalSurfaceContainer`. 
 * A `DigitalSurface` references smartly its container so as to be "light". 
-* `DigitalSurface<DigitalSurfaceContainer>` is a proxy class to a `DigitalSurfaceContainer` with:
-    - constructors: default, copy, const DigitalSurfaceContainer & (copied), DigitalContainer* (acquired).
-    - data `CowPtr<DigitalSurfaceContainer>`
-    - inner type KSpace: == `DigitalSurfaceContainer::KSpace`
-    - inner type Cell, SCell deduits du conteneur
-    - a model of CGraph (Vertex, etc)
-    - ...
+* `DigitalSurface<TDigitalSurfaceContainer>` is a proxy class to a `DigitalSurfaceContainer` with:
+    + inner types:
+        - Self
+        - DigitalSurfaceContainer
+        - KSpace: == `DigitalSurfaceContainer::KSpace`
+        - Cell, SCell, Surfel deduits du conteneur
+        - ConstIterator: iterator for visiting Surfels
+    + methods
+        - constructors: default, copy, const DigitalSurfaceContainer & (copied), DigitalContainer* (acquired).
+        - `container() const` and `container()` : return a (const or not) DigitalSurfaceContainer&
+        - `begin() const`, `end() const` : wrappers to container methods.
+        - `neighborhood()`
+    + data
+        - `CowPtr<DigitalSurfaceContainer>`
+    + Propositions
+        - a model of CGraph (Vertex, etc)
+
 * A `CDigitalSurfaceContainer` is a concept:
     + inner types:
         - KSpace: specifies the cellular space in which the digital surface is embedded.
-        - Cell, SCell: which should be equal to KSpace::Cell, KSpace::SCell
-        - Surfel : must be SCell compatible (generally SCell itself).
+        - Surfel : must be KSpace::SCell compatible (generally SCell itself).
         - `SurfelConstIterator`: iterator for visiting all surfels. 
         - `DigitalSurfaceTracker`: tracker for visiting surface.
     + methods:
         - `space() const`: `const KSpace &`
-        - `isInside( SCell& )` : bool
+        - `isInside( Surfel ) const` : bool
         - `begin() const` : `SurfelConstIterator`
         - `end() const` : `SurfelConstIterator`
+        - `newTracker( Surfel ) const`: `DigitalSurfaceTracker*`
     + models:
         - ObjectBoundary: the digital surface is defined as the boundary of a digital object.
         - ImplicitDigitalSurface: the digital surface is defined with a Surfel and a PointPredicate. It is connected.
