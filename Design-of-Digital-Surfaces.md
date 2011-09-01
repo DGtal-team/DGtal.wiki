@@ -35,7 +35,8 @@
         - `end() const` : `SurfelConstIterator`
         - `newTracker( Surfel ) const`: `DigitalSurfaceTracker*`
     + models:
-        - ObjectBoundary: the digital surface is defined as the boundary of a digital object.
+        - DigitalSetBoundary: the digital surface is defined as the boundary of a digital set of points.
+        - SpelSetBoundary: the digital surface is defined as the boundary of a set of spels.
         - ImplicitDigitalSurface: the digital surface is defined with a Surfel and a PointPredicate. It is connected.
         - ExplicitDigitalSurface: the digital surface is defined as a set of `Surfel`s.
         - ...
