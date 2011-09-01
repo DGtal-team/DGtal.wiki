@@ -1,4 +1,4 @@
-* An `Image` represents an association between domain points and values. The `Image` lies in a `Domain`
+* An `Image` represents an association between domain points and values via an `ImageContainer`
 * `Image` may appear in different context: 
     - as classical representation of images as functions [0...n]^d -> Value
     - as the result of an IO image file reader
