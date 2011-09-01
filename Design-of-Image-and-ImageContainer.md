@@ -5,8 +5,8 @@
    + Should have inner Iterators (so called built-in iterators)
    + Constructed from an instance of domain
    + Accessors/Mutator of image value given
-      - Point
-      - Domain::ConstIterator
+      - `Domain::Point`
+      - `Domain::ConstIterator`
       - Built-in Iterators
 
 * `CSeparableImageContainer`: models such that
