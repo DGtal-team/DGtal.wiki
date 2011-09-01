@@ -28,18 +28,28 @@
     - 
 
   - methods:
-    - isInside( SCell& ) : bool
-    - SurfelConstIterator begin() const, SurfelConstIterator end() const
-    - 
+    - `space() const`: `const KSpace &`
+    - `isInside( SCell& )` : bool
+    - `begin() const` : `SurfelConstIterator`
+    - `end() const` : `SurfelConstIterator`
 
-- A `DigitalSurfaceTracker` satisfies the concept CDigitalSurfaceTracker
+  - data (just for information, not required)
+    - `const KSpace & mySpace`
+
+- A DigitalSurfaceTracker is defined through the concept CDigitalSurfaceTracker
   - inner types:
     - `DigitalSurfaceContainer`
+    - `Surfel`
+    - `KSpace`
 
   - methods:
     - copy constructor
-    - DigitalSurfaceContainer & surface() const
+    - `surface() const` : `DigitalSurfaceContainer &`
+    - `current() const` : `Surfel`
+    - `move( const Surfel & s )` : moves the tracker to the given valid surfel ( Pre-cond `surface().isInside( s )` )
+    - `adjacent( Surfel & s, Direction d, bool pos )` : uint8. s is the adjacent surfel to `current()` if it exists (different from 0).
 
+    
 
 
 
