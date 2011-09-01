@@ -8,10 +8,12 @@
       - `Domain::Point`
       - `Domain::ConstIterator`
       - Built-in Iterators
+   + must have an inner type `IsSeparableTag`
 
 * `CSeparableImageContainer`: models such that
    + Refinement of `CImageContainer`
    + Contains built-in iterators on 1D slices of the Domain 
+   + `typedef IsSeparableTag DGtal::TagTrue;`
 
 # Image
 
@@ -25,5 +27,6 @@
       - From a `Image(ImageContainer *)`
       - From an instance of domain `Image(const Domain &)` which implies a ImageContainer creation.
    + Contains a member which is a copy-on-write pointer of the container 
-   + 
+   + Contains a mechanism to expose 1D slices iterators: specilized structure that will swith between built-in 1D slice iterator of the container and Domain 1D slice iterator (subrange) (according to `IsSeparableTag` type)
+  
 
