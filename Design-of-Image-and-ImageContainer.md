@@ -6,6 +6,7 @@
 
 * `Images` have several containers, which satisfy the concept `CImageContainer`. 
 * An `Image` references smartly its container so as to be "light". 
+* An `Image` is a model of `CConstRange`
 * `Image<TImageContainer>` is a proxy class to a `ImageContainer` with:
     + inner types:
         - Self
@@ -24,6 +25,7 @@
         - `CowPtr<ImageContainer>`
 
 * A `CImageContainer` is a concept:
+    + Refinement of the concept `CRange`
     + inner types:
         - Domain: specifies the digital domain in which the imager is embedded.
         - Value : type of image values
