@@ -24,7 +24,7 @@
    + (template) parametrized by a model of `CImageContainer`
    + Constructors:
       - From an instance of ImageContainer `Image(const ImageContainer & anImageC)` which implies a copy of the data
-      - From a `Iamge(CowPtr<ImageContainer> &ImagePointer)
+      - From a `Image(CowPtr<ImageContainer> &ImagePointer)
       - From a `Image(ImageContainer *)`
 
 
