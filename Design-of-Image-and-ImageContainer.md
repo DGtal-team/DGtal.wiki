@@ -9,10 +9,10 @@
 * An `Image` is a model of `CConstRange`
 * `Image<TImageContainer>` is a proxy class to a `ImageContainer` with:
     + inner types:
-        - Self
+        - `Self`
         - `ImageContainer`
-        - Domain, Point, Value provided by the container
-        - ConstIterator: iterator for visiting (provided by the container, or copied)
+        - `Domain`, `Point`, `Value` provided by the container
+        - `ConstIterator`: iterator for visiting (built-in iterator from containerprovided by the container, or copied)
 
     + methods
         - constructors: default, copy, const ImageContainer & (copied), ImageContainer* (acquired).
@@ -46,8 +46,22 @@
    + `typedef IsSeparableTag DGtal::TagTrue;`
 
 
+#Misc
 
-  
+* Examples:
+<code>
+Domain domain(a,b);
+ImageContainerBYSTLVector<Domain, Value> aContainer(domain)
+Image aImage( &aImageContainer)
+aImage.setValue( Point(34,5,6), 13);
+</code>
+
+* TiledImageContainer:
+      + Constructed on a domain (so-called **global domain**) and provide a mechanism to decompose it into local subdomains with `acquire()` `release()` methods to "load" a subblock (IO, allocation,...) or "unload" it (IO, free,..)
+
+
+
+
 
 
 
