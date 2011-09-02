@@ -27,8 +27,8 @@
 * A `CImageContainer` is a concept:
     + Refinement of the concept `CRange`
     + inner types:
-        - Domain: specifies the digital domain in which the imager is embedded.
-        - Value : type of image values
+        - `Domain`: specifies the digital domain in which the imager is embedded.
+        - `Value` : type of image values
         - `IsSeparableTag`
         - `ConstIterator` & `Iterator`: built-in iterators to visit all pixels 
     + methods:
