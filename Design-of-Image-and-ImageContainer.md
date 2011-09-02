@@ -31,6 +31,7 @@
         - `Value` : type of image values
         - `IsSeparableTag`
         - `ConstIterator` & `Iterator`: built-in iterators to visit all pixels 
+        - `ConstIterator` & `Iterator`can be constructed from a `Domain:Point`
     + methods:
         - `setValue()`: from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
         - `operator()( pos, value )` : `Value` with pos from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
@@ -49,12 +50,13 @@
 #Misc
 
 * Examples:
-<code>
-Domain domain(a,b);
-ImageContainerBYSTLVector<Domain, Value> aContainer(domain)
-Image aImage( &aImageContainer)
-aImage.setValue( Point(34,5,6), 13);
-</code>
+``
+    Domain domain(a,b);
+    ImageContainerBYSTLVector<Domain, Value> aContainer(domain)
+    Image aImage( &aImageContainer)
+    aImage.setValue( Point(34,5,6), 13) 
+    aImage.container().setValue( Point(34,5,6), 56)
+``
 
 * TiledImageContainer:
       + Constructed on a domain (so-called **global domain**) and provide a mechanism to decompose it into local subdomains with `acquire()` `release()` methods to "load" a subblock (IO, allocation,...) or "unload" it (IO, free,..)
