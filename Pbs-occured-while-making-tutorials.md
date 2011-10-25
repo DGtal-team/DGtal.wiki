@@ -30,6 +30,8 @@ Coding style
 
 - Do the accessors/getters have to begin with 'get' ? There is upperBound() for the images and domains, but getUpperBound() for the shapes and the Gauss digitizer. 
 
+  - DC: I agree. At the beginning of the DGtal history, we came to the idea that if an accessor has got ``Val a = x.getSomething()`` it means that some "non-trivial" computations have to be done. In this context, ``val a = x.something()`` would mean "direct" access to a value. Anyway, it's fine if we remove that in shapes.
+
 -----------
 Design
 -----------
