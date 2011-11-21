@@ -33,8 +33,8 @@
         - `ConstIterator` & `Iterator`: built-in iterators to visit all pixels 
         - `ConstIterator` & `Iterator`can be constructed from a `Domain:Point`
     + methods:
-        - `setValue()`: from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
-        - `operator()( pos, value )` : `Value` with pos from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
+        - `setValue(pos, value)`: from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
+        - `operator()( pos)` : `Value` with pos from `Point`, `ConstIterator`, `Iterator`, `Domain::XXXIterator`
         - `begin(), end(), rbegin(), end()  : since refinement of `CRange`
     + models:
         - ImageContainerBySTLVector
