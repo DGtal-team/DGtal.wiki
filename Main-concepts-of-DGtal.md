@@ -51,11 +51,14 @@ In order to kept algorithms as generic as possible, models of different concepts
 GaussDigitizer, templated by a model of space and a model of CImplicitPointPredicate, can check if the type of point provided by the model of CImplicitPointPredicate is the same that the type of RealPoint provided by the model of CSpace. 
 GaussDigitizer is itself a model of CImplicitPointPredicate, but such as the inner type Point is equal to the inner type Point of its model of CSpace. 
 
+
+- Lastly, shapes directory should be put into the image directory
+
 # Changes in images
 
 ImageBySTLMap should be both a model of CImageContainer and CDigitalSet and should have a default value (which can be given as an argument at construction, being 0 by default) for points being in the domain but that are not stored in the map. 
 
-# Possible change
+# Renaming concepts
 
 Renaming concepts could help in making them more abstract and more understandable for the beginner or the non-specialist. For instance: 
 
@@ -63,7 +66,7 @@ Renaming concepts could help in making them more abstract and more understandabl
 
 
 - Image or Function
-- ThresholdableImage or ? (instead of ImplicitPointPredicate)
+- ThresholdableImage or ...?Function (instead of ImplicitPointPredicate)
 - BinaryImage or BooleanValuedFunction (instead of PointPredicate)
 
 
