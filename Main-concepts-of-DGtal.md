@@ -55,3 +55,20 @@ GaussDigitizer is itself a model of CImplicitPointPredicate, but such as the inn
 # Changes in images
 
 ImageBySTLMap should be both a model of CImageContainer and CDigitalSet and should have a default value (which can be given as an argument at construction, being 0 by default) for points being in the domain but that are not stored in the map. 
+
+# Possible change
+
+Renaming concepts could help in making them more abstract and more understandable for the beginner or the non-specialist. For instance: 
+
+- Space, Point
+
+- Image
+- ThresholdableImage (instead of ImplicitPointPredicate)
+- BinaryImage (instead of PointPredicate)
+
+- NotMutableSet (instead of Domain)
+- MutableSet (instead of DigitalSet)
+
+- ImageContainer (or ContainableImage or StorableImage)
+
+Note that we could rename these concepts without changing the name of the models: for instance, the term HyperRectDomain makes sense because it names a type whose instances bound the computation domain for image processing algorithms.  
