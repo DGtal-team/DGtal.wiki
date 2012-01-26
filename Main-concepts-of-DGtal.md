@@ -10,7 +10,7 @@ The point (or vector) is besides the key geometrical
 element of many components of the library (hierarchy of concepts of points to do). 
 
 - The concept of value (CValue) describes a very abstract type that is 
-default constructible, assignable, copiable, and equally comparable.  
+default constructible, assignable, copyable, and equally comparable.  
 
 - Sets and Images: 
   There are concepts for the unbounded (i) and bounded (ii) cases : 
@@ -20,22 +20,21 @@ default constructible, assignable, copiable, and equally comparable.
     - The concept of image (CImage) merely describes a mapping between points and values.
 Models must at least provide a point and a value as inner types and a reading service, ie. 
 an operator () that takes a point as argument and returns a value.  
-    - Sets can be implicitly defined through images. Such sets are called point predicates. 
-CImplicitPointPredicate is a refinement of CImage whose values are less-than comparable. 
-Its models must provide a method threshold () that returns a comparable value saying how to convert models of CImplicitPointPredicate into simple point predicates, verifying the concept CPointPredicate, which is simply a refinement of CImage whose values are boolean. 
+    - Sets can be implicitly defined through images (by thresholding) if the image has values that are less-than comparable (any number or boolean values for instance). 
+(We can have CImplicitPointPredicate and CPointPredicate, which are a refinement of CImage, with the constraint that the values are respectively less-than comparable and boolean to facilitate concepts checking, but it's not necessary). 
 
   - (ii)
 
     - The concept CBoundable gather types having a method domain () that can return a (reference on a) domain. 
-    - Being a refinement of CBoundable, the concepts of domain and set (CDomain and CDigitalSet (CSet ?), which is a refinement of CDomain) describe bounded sets of points, of known size,  that can be enumerated from a lower bound to a upper bound.  The difference is that the former is not-mutable, basically used to bound the space part where the computations have to be performed, while the latter is mutable (insertion/deletion of a point is available).
+    - Being a refinement of CBoundable, the concepts of domain and set (CDomain and CDigitalSet (CSet ?), which is a refinement of CDomain) describe bounded sets of points, of known size, that can be enumerated from a lower bound to a upper bound. The difference is that the former is not-mutable, basically used to bound the space part where the computations have to be performed, while the latter is mutable (insertion/deletion of a point is available).
 A key model of domain is HyperRectDomain. It used to bound usual digital images.
 Models of sets are DigitalSetBySTLVector or DigitalSetBySTLSet.  
 Note that at some time, a digital set (mutable) can be converted into a domain (not mutable) for having a domain of arbitrary shape.   
-Moreover, since points either belong to or not belong to a given set of points, there are adapters of domains (DomainPredicate), or sets (SetPredicate), which are models of point predicate. 
+Moreover, since points either belong to or not belong to a given set of points, there are adapters of domains (DomainPredicate), or sets (SetPredicate), which are predicate. 
     - Lastly, the concept of image container is a refinement of CBoundable and CImage that provides extra services, especially writing a value associated to a point with the method setValue.  
 Different models are available: ImageContainerBySTLVector, ImageContainerBySTLMap, mageContainerByITKImage, ImageContainerByHashTree. 
-Moreover, thresholding is the basic way of getting point predicates (or sets) from an image whose values are comparable because, given a threshold, the image trivially defines an implicit point predicate bounded by a (hyper)-rectangular domain. 
 
+Note for the developer: 
 In order to kept algorithms as generic as possible, models of different concepts are required according to the operations that are performed: 
 
 - a simple membership test only requires a model of CPointPredicate
@@ -45,7 +44,7 @@ In order to kept algorithms as generic as possible, models of different concepts
 
 # Changes in shapes
 
-- To write CImplicitPointPredicate and implement a generic adapter of models of implicit point predicate that is a model of point predicate (inspired by Point2ShapePredicate) 
+- Implement a generic adapter of models of implicit point predicate that is a model of point predicate (inspired by Point2ShapePredicate) 
 - CDigitalOrientedShape becomes CImplicitPointPredicate
 - CDigitalBoundedShape is replaced by CBoundable
 - CEuclideanX can be removed: Euclidean shapes (implicitBall for instance) should be templated by a model of point (instead of space) and should be a model of CImplicitPointPredicate. When used with GaussDigitizer in order to generate digital shapes, the chosen type of point should be a model of RealPoint provided by SpaceND. 
@@ -62,12 +61,15 @@ Renaming concepts could help in making them more abstract and more understandabl
 
 - Space, Point
 
-- Image
-- ThresholdableImage (instead of ImplicitPointPredicate)
-- BinaryImage (instead of PointPredicate)
+
+- Image or Function
+- ThresholdableImage or ? (instead of ImplicitPointPredicate)
+- BinaryImage or BooleanValuedFunction (instead of PointPredicate)
+
 
 - NotMutableSet (instead of Domain)
 - MutableSet (instead of DigitalSet)
+
 
 - ImageContainer (or ContainableImage or StorableImage)
 
