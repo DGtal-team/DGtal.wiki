@@ -18,7 +18,7 @@ constant reference: const BigObject& o = ...;
 
 
 
-## What type does I should use ?
+## What type should I use ?
 
 Goal: since the object is big, we do not want to copy it (or the less often possible) 
 
