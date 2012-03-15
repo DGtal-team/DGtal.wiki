@@ -5,7 +5,8 @@ Containers:
 * ConstRange::ConstIterator, ::ConstReverseIterator -> "*" returns a value
 
 for CSetValueImage
-       * image.setValue(point,val)
+ 
+      * image.setValue(point,val)
 
 for CImage
 
