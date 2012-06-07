@@ -11,5 +11,7 @@ Discussion on the new design of Display3D/Viewer3D
 * Interactions
   * be able to click on the viewer and to get the _associated_ geometrical elements 
      * eg. for point we get a point, for surface (clicking on a bel) -> bel (or iterator on the bel)
+  * update colors/properties of an element _online_
+
 
 # Proposals
