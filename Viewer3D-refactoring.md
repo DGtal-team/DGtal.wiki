@@ -22,7 +22,7 @@ Discussion on the new design of Display3D/Viewer3D
 For any model of CDrawable...3D
   * draw method
   * defaultStyle
-  * marker (aka ID)
+  * marker (aka ID) (or a tree of marker for recursively drawn object)
   * have to possiblity to create a "callback" on a marker (callback to be called when picking)
     
 
