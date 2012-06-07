@@ -17,3 +17,13 @@ Discussion on the new design of Display3D/Viewer3D
   * ...
 
 # Proposals
+
+
+For any model of CDrawable...3D
+  * draw method
+  * defaultStyle
+  * marker (aka ID)
+  * have to possiblity to create a "callback" on a marker (callback to be called when picking)
+    
+
+
