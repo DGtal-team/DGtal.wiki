@@ -1,0 +1,7 @@
+- Linear algebra (nD), polytopes (Rn, Qn), affine transformtions
+- bindings with morpho math packages, image processing packages
+- geometric primitives (fuzzy, higher degree)
+- graph algorithms
+- chamfer or graph-based distances, medial axis
+- partition models
+- video 
