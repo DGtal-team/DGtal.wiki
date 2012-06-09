@@ -11,7 +11,12 @@ Discussion on the new design of Display3D/Viewer3D
 * Interactors
   * be able to click on the viewer and to get the _associated_ geometrical elements 
      * eg. for point we get a point, for surface (clicking on a bel) -> bel (or iterator on the bel)
+  * to be able to move selected bel through iterator on surface with keyboard (It was fine with previous work with QGLviewer and ImaGene) (BK). 
   * update colors/properties of an element _online_
+
+* Loading exported set of primitive using boost serialization ? (I tested with imagine it was very efficient).
+* Export scene in pdf3d ;)
+* Export for display with webGL for html 5 display.
 
 * _Animators_
   * ...
