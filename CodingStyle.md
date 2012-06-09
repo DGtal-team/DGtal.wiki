@@ -1,4 +1,3 @@
-
 # Syntaxic rules
 
 * methods/variable/classes in CamelCase: (e.g.  BreadthFirstVisitor, myImage, ...)
@@ -18,5 +17,6 @@
 
       `Value parameter()` (if a `Value myParamter` exists)
 
-      `Value getSomething()` (there is "computation")
+      `Value getParemeter()` (there is "computation")
 
+ * Setter methods are prefixed by "set"
