@@ -1,3 +1,6 @@
+DGtal CodingStyle rules
+
+
 # Syntaxic rules
 
 * methods/variable/classes in CamelCase: (e.g.  BreadthFirstVisitor, myImage, ...)
@@ -20,3 +23,7 @@
       `Value getParemeter()` (there is "computation")
 
  * Setter methods are prefixed by "set"
+
+      `anImage.setValue (...)`
+
+
