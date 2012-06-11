@@ -13,6 +13,7 @@ Discussion on the new design of Display3D/Viewer3D
      * eg. for point we get a point, for surface (clicking on a bel) -> bel (or iterator on the bel)
   * to be able to move selected bel through iterator on surface with keyboard (It was fine with previous work with QGLviewer and ImaGene) (BK). 
   * update colors/properties of an element _online_
+  * to associate a callback to a given primitive and event. For each primitive, the targeted element should be returned.
 
 * Loading exported set of primitive using boost serialization ? (I tested with imagine it was very efficient).
 * Export scene in pdf3d ;)
@@ -20,6 +21,13 @@ Discussion on the new design of Display3D/Viewer3D
 
 * _Animators_
   * ...
+* Styles in 3D
+  * related to diffuse/specular colors, brightness, normals, texture ?
+  * e.g., we should be able to give a function f: cell -> Color to specify the color of each cell of a given surface, same for normals
+  * I am not sure that the 2D style mechanism can be translated as is.
+
+
+
 
 # Proposals
 
