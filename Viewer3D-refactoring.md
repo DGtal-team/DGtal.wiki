@@ -39,4 +39,120 @@ For any model of CDrawable...3D
   * have to possiblity to create a "callback" on a marker (callback to be called when picking)
     
 
+# What has been done so far: 
+
+First design of the Viewer3D base on Ogre3D:
+
+The viewer is composed of an input listenner, a main class coordinating the different events and a Tree representing the Scene.
+
+
+The Tree is a DGtal representation of the ogre tree nodes.
+
+
+Here is the two main classes that composes the DGtalScene.
+
+
+
+
+
+
+DGtalNode : It's as the name refers to it  a node of the tree. It's composed by :
+
+	* A TDrawableWithDisplay3D object, it's  a form that we can display. Going from fundamental objects (Voxel, surfel, lignel, pointel,etc.) to more complex shapes ( A DGtal surface ..).
+	 
+	* A Representation (Defined just below).
+
+	* A Pointer to his parent node.
+
+	* A list of his son nodes.
+
+	* A Pointer to the upper node of the tree of his branch that is not the RootNode (I'll name it U.N.T.N.R.N).
+
+
+
+
+
+
+
+Representation : It's a structure that contains every object, attribute that is related to the Ogre representation of this Object. It contains:
+	
+	* A pointer on the Ogre Node.
+
+	* A pointer on the Ogre entity.
+
+	* A string wich describes wich texture is currently applied to it.
+
+	* The name of this object
+
+	* The representation mode.
+
+
+
+
+Viewer3D (the main class) : Is the part of the program that permits a syncronisation between, events, creations, the OgreScene and the DGtalScene. it contains
+
+	* A bunch of Ogre attributes ( not interesting i guess).
+
+	* A pointer on the tree.
+
+	* A pointer on the current selected DGtalNode.
+
+	* A pointer on the U.N.T.N.R.N(if you don't get what is this, look up of it's definition ).
+
+
+
+
+Here is a little scheme that represents the UML strcture of the viewer:
+
+**I'm working on it **
+
+
+Here is a little graph that represents the paralelism between the two Worlds ( the Dgtal one and the Ogre one).
+
+
+**I'm working on it **
+
+
+
+Example of interations that has been done so far :
+
+On Click:
+	On clicking , the Input listenner sends a order to the viewer to look for the object that matches with the mouse coordinates. 
+	The viewer does a ray tracing and gives back a list of concerned object, for each of the objects, we get it's position (in fact the node's, but not important), then we look up in the tree to found the matching Representation (so the DGtalNode), and we set the current selection to it. If nothing matches that click, nothing is selected any more.
+
+
+Fly mode:
+ 	The user has the possibility to interact with the world in two ways : 
+		* ViewerMode, very similar to the one in the actual viewer.
+	  	* FlyMode , if you use shift mode you can fly arround in the scene so you can change the camera position and angle more easily.
+
+Some picture to what have been done to now.
+
+
+
+Selection:
+
+
+![Screen 1](http://img232.imageshack.us/img232/7152/screen1zm.png)
+
+![Screen 2](http://img21.imageshack.us/img21/2180/screen2cd.png)
+
+![Screen 3](http://img193.imageshack.us/img193/4683/screen3ej.png)
+
+
+Fly Mode:
+
+
+![Screen 4](http://img585.imageshack.us/img585/4097/screen4f.png)
+
+
+
+Design/ Developpement difficulties:
+
+As TDrawable...3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Myabe if you have an advice about it. (I'll be more explicit, when i'll update my post)
+
+
+
+
+
 
