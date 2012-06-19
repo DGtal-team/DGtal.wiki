@@ -161,7 +161,7 @@ Fly Mode:
 Design/ Developpement difficulties:
 
 
-As TDrawable...3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Myabe if you have an advice about it. (I'll be more explicit, when i'll update my post)
+As TDrawable...3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. (I'll be more explicit, when i'll update my post)
 
 
 
