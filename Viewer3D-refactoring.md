@@ -115,13 +115,24 @@ Here is a little graph that represents the paralelism between the two Worlds ( t
 
 
 Example of interations that has been done so far :
+Here is the code that generates this scene:
+
+
+![Screen](http://img140.imageshack.us/img140/2744/codeu.png)
+
+
 
 On Click:
+
+
 	On clicking , the Input listenner sends a order to the viewer to look for the object that matches with the mouse coordinates. 
 	The viewer does a ray tracing and gives back a list of concerned object, for each of the objects, we get it's position (in fact the node's, but not important), then we look up in the tree to found the matching Representation (so the DGtalNode), and we set the current selection to it. If nothing matches that click, nothing is selected any more.
 
 
 Fly mode:
+
+
+
  	The user has the possibility to interact with the world in two ways : 
 		* ViewerMode, very similar to the one in the actual viewer.
 	  	* FlyMode , if you use shift mode you can fly arround in the scene so you can change the camera position and angle more easily.
@@ -148,6 +159,7 @@ Fly Mode:
 
 
 Design/ Developpement difficulties:
+
 
 As TDrawable...3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Myabe if you have an advice about it. (I'll be more explicit, when i'll update my post)
 
