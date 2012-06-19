@@ -97,7 +97,7 @@ Viewer3D (the main class) : Is the part of the program that permits a syncronisa
 
 	* A pointer on the current selected DGtalNode.
 
-	* A pointer on the U.N.T.N.R.N(if you don't get what is this, look up of it's definition ).
+	* A pointer on the U.N.T.N.R.N(if you don't get what this is, look up of it's definition ).
 
 
 
