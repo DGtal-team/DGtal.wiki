@@ -58,15 +58,15 @@ Here is the two main classes that composes the DGtalScene.
 
 DGtalNode : It's as the name refers to it  a node of the tree. It's composed by :
 
-	* A TDrawableWithDisplay3D object, it's  a form that we can display. Going from fundamental objects (Voxel, surfel, lignel, pointel,etc.) to more complex shapes ( A DGtal surface ..).
+ * A TDrawableWithDisplay3D object, it's  a form that we can display. Going from fundamental objects (Voxel, surfel, lignel, pointel,etc.) to more complex shapes ( A DGtal surface ..).
 	 
-	* A Representation (Defined just below).
+ * A Representation (Defined just below).
 
-	* A Pointer to his parent node.
+ * A Pointer to his parent node.
 
-	* A list of his son nodes.
+ * A list of his son nodes.
 
-	* A Pointer to the upper node of the tree of his branch that is not the RootNode (I'll name it U.N.T.N.R.N).
+ * A Pointer to the upper node of the tree of his branch that is not the RootNode (I'll name it U.N.T.N.R.N).
 
 
 
@@ -76,28 +76,28 @@ DGtalNode : It's as the name refers to it  a node of the tree. It's composed by 
 
 Representation : It's a structure that contains every object, attribute that is related to the Ogre representation of this Object. It contains:
 	
-	* A pointer on the Ogre Node.
+ * A pointer on the Ogre Node.
 
-	* A pointer on the Ogre entity.
+ * A pointer on the Ogre entity.
 
-	* A string wich describes wich texture is currently applied to it.
+ * A string wich describes wich texture is currently applied to it.
 
-	* The name of this object
+ * The name of this object
 
-	* The representation mode.
+ * The representation mode.
 
 
 
 
 Viewer3D (the main class) : Is the part of the program that permits a syncronisation between, events, creations, the OgreScene and the DGtalScene. it contains
 
-	* A bunch of Ogre attributes ( not interesting i guess).
+ * A bunch of Ogre attributes ( not interesting i guess).
 
-	* A pointer on the tree.
+ * A pointer on the tree.
 
-	* A pointer on the current selected DGtalNode.
+ * A pointer on the current selected DGtalNode.
 
-	* A pointer on the U.N.T.N.R.N(if you don't get what this is, look up of it's definition ).
+ * A pointer on the U.N.T.N.R.N(if you don't get what this is, look up of it's definition ).
 
 
 
