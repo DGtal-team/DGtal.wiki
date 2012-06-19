@@ -137,7 +137,7 @@ Fly mode:
 		* ViewerMode, very similar to the one in the actual viewer.
 	  	* FlyMode , if you use shift mode you can fly arround in the scene so you can change the camera position and angle more easily.
 
-Some picture to what have been done to now.
+Some picture to what has been done to now.
 
 
 
