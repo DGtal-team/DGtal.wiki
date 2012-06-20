@@ -108,9 +108,8 @@ Here is a little scheme that represents the UML strcture of the viewer:
 
 
 Here is a little graph that represents the paralelism between the two Worlds ( the Dgtal one and the Ogre one).
+![Graph](http://img641.imageshack.us/img641/8611/graphq.png)
 
-
-**I'm working on it **
 
 
 
