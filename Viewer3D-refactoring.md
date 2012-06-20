@@ -104,7 +104,9 @@ Viewer3D (the main class) : Is the part of the program that permits a syncronisa
 
 Here is a little scheme that represents the UML strcture of the viewer:
 
-**I'm working on it **
+
+![Graphi](http://img35.imageshack.us/img35/6083/graphuml.png)
+
 
 
 Here is a little graph that represents the paralelism between the two Worlds ( the Dgtal one and the Ogre one).
