@@ -161,8 +161,9 @@ Fly Mode:
 
 Design/ Developpement difficulties:
 
+Each DGtalNode represents a Complex ou fundamental DGtal object, then it has an attribute of general type  "DGtalObject  but as TDrawableWith3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. 
 
-As TDrawable...3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. (I'll be more explicit, when i'll update my post)
+
 
 
 
