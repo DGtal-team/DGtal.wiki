@@ -114,19 +114,19 @@ Here is a little scheme that represents the UML strcture of the viewer:
 
 BK edit:
 
-=> OK, but we could also add a way to handle actions detected from the InputListener and transmitted to the Viewer3D.
-Perhaps adding a concept like: CActionHandler with methods:
+=> OK, but we could also add a way to handle actions which are detected from the InputListener and transmitted to the Viewer3D.
+Perhaps adding a concept like: "CActionHandler" with methods:
 * 'actionSelectedObject()'
 * 'actionKeyStrokeEvent()'
 * 'actionMouseEvent()'
 
-By this way, it will be possible to apply particular algorithm to specific elements (recovered after associating maker (ID)). The class which has some particular algorithms has to implement the  CActionHandler  and could be connected to the viewer using always the operator <<. For instance, to apply plane recognition algorithm to a particular voxel, we can just include the previous methods to check the concept CActionHandler and connect it to the viewer as follows:
+By this way, it will be possible to apply particular algorithm to specific elements (recovered after associating maker (ID)). The class which wants apply the particular processing has to follows the concept "CActionHandler"  and could be connected to the viewer using always the operator "<<". For instance, to apply a plane recognition algorithm to a particular voxel, we can just include the previous methods to follow the concept "CActionHandler" and connect it to the viewer as follows:
 
 `View << shapeSet ;`
 
-`View << algoPlaneRecognition;`
+`View << actionPlaneRecognition;`
 
-With the methods actionSelectedObject(), actionKeyStrokeEvent() and actionMouseEvent. 
+with the methods actionSelectedObject(), actionKeyStrokeEvent() and actionMouseEvent().  Then the viewer will be able to potentially call these methods with parameters associated to the primitive makers.
 
 -----
 -----
@@ -144,14 +144,20 @@ Here is the code that generates this scene:
 ![Screen](http://img140.imageshack.us/img140/2744/codeu.png)
 
 
+------
+------
+BK edit :
 
-On Click:
+> On Click:
+
+>	On clicking , the Input listenner sends a order to the viewer to look for the object that matches with the mouse coordinates. 
+>	The viewer does a ray tracing and gives back a list of concerned object, for each of the objects, we get it's position (in fact the node's, but not important), then we look up in the tree to found the matching Representation (so the DGtalNode), and we set the current selection to it. If nothing matches that click, nothing is selected any more.
 
 
-	On clicking , the Input listenner sends a order to the viewer to look for the object that matches with the mouse coordinates. 
-	The viewer does a ray tracing and gives back a list of concerned object, for each of the objects, we get it's position (in fact the node's, but not important), then we look up in the tree to found the matching Representation (so the DGtalNode), and we set the current selection to it. If nothing matches that click, nothing is selected any more.
+We can also use a notion of "cursor" or "selector" in Viewer3D in order to process interaction and providing a way to an ActionHandler to get the current selected element or to set a new current cursor. 
+And then the Viewer3D will have to perform the highlighted visualization of the cursor (for instance: `view << selector(markerID)`).
 
-
+------
 Fly mode:
 
 
@@ -181,12 +187,18 @@ Fly Mode:
 
 
 
-Design/ Developpement difficulties:
+Design/ Developpement difficultés:
+
+------
+------
+BK edit:
 
 > Each DGtalNode represents a Complex ou fundamental DGtal object, then it has an attribute of general type  "DGtalObject  but as TDrawableWith3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. 
 
  => We can include the boost concept check with BOOST_CONCEPT_ASSERT( CDrawableWithDisplay3D <TDrawableWithDisplay3D> ).
 
+-------
+-------
 
 
 
