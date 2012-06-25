@@ -105,9 +105,31 @@ Viewer3D (the main class) : Is the part of the program that permits a syncronisa
 Here is a little scheme that represents the UML strcture of the viewer:
 
 
-![Graphi](http://img35.imageshack.us/img35/6083/graphuml.png)
+> ![Graphi](http://img35.imageshack.us/img35/6083/graphuml.png)
 
 
+-----
+-----
+
+
+BK edit:
+
+=> OK, but we could also add a way to handle actions detected from the InputListener and transmitted to the Viewer3D.
+Perhaps adding a concept like: CActionHandler with methods:
+* 'actionSelectedObject()'
+* 'actionKeyStrokeEvent()'
+* 'actionMouseEvent()'
+
+By this way, it will be possible to apply particular algorithm to specific elements (recovered after associating maker (ID)). The class which has some particular algorithms has to implement the  CActionHandler  and could be connected to the viewer using always the operator <<. For instance, to apply plane recognition algorithm to a particular voxel, we can just include the previous methods to check the concept CActionHandler and connect it to the viewer as follows:
+
+`View << shapeSet ;`
+
+`View << algoPlaneRecognition;`
+
+With the methods actionSelectedObject(), actionKeyStrokeEvent() and actionMouseEvent. 
+
+-----
+-----
 
 Here is a little graph that represents the paralelism between the two Worlds ( the Dgtal one and the Ogre one).
 ![Graph](http://img641.imageshack.us/img641/8611/graphq.png)
@@ -161,7 +183,9 @@ Fly Mode:
 
 Design/ Developpement difficulties:
 
-Each DGtalNode represents a Complex ou fundamental DGtal object, then it has an attribute of general type  "DGtalObject  but as TDrawableWith3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. 
+> Each DGtalNode represents a Complex ou fundamental DGtal object, then it has an attribute of general type  "DGtalObject  but as TDrawableWith3D is not a class, there is no possible virtual class to the pointer in the DGtalNode: Maybe if you have an advice about it. 
+
+ => We can include the boost concept check with BOOST_CONCEPT_ASSERT( CDrawableWithDisplay3D <TDrawableWithDisplay3D> ).
 
 
 
