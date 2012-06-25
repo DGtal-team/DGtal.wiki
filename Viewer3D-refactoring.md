@@ -155,8 +155,8 @@ BK edit :
 >	The viewer does a ray tracing and gives back a list of concerned object, for each of the objects, we get it's position (in fact the node's, but not important), then we look up in the tree to found the matching Representation (so the DGtalNode), and we set the current selection to it. If nothing matches that click, nothing is selected any more.
 
 
-We can also use a notion of "cursor" or "selector" in Viewer3D in order to process interaction and providing a way to an ActionHandler to get the current selected element or to set a new current cursor. 
-And then the Viewer3D will have to perform the highlighted visualization of the cursor (for instance: `view << selector(markerID)`).
+We can also use a notion of "cursor" or "selector" in Viewer3D in order to process interaction and providing a way to an ActionHandler to get the current selected element or to set a new current cursor to another primitive. 
+And then the Viewer3D has to perform the highlighted visualization of the current cursor and update it after a cursor change (for instance: `view << selector(markerID)`).
 
 ------
 Fly mode:
