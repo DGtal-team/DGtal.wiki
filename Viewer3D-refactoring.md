@@ -119,6 +119,7 @@ Perhaps adding a concept like: "CActionHandler" with methods:
 * 'actionSelectedObject()'
 * 'actionKeyStrokeEvent()'
 * 'actionMouseEvent()'
+*  Primitive type
 
 By this way, it will be possible to apply particular algorithm to specific elements (recovered after associating maker (ID)). The class which wants apply the particular processing has to follows the concept "CActionHandler"  and could be connected to the viewer using always the operator "<<". For instance, to apply a plane recognition algorithm to a particular voxel, we can just include the previous methods to follow the concept "CActionHandler" and connect it to the viewer as follows:
 
