@@ -10,7 +10,7 @@ Let X1 and X2, two sets of points in nd, of size m1 and m2. The set difference i
 Then: dist(X1, X2) = dist(X,o), where o is the origin. X1 and X2 are separable iff dist(X,o) > 0. 
 To check if dist(X,o) > 0, the idea is to generate a sequence of polytope Vk contained in conv(X) (having at most n+1 affinely independent points), such that dist(Vk,o) converges towards (and reaches) dist(X,o): 
 
-### for problem 1.
+### for problem 2.
 
   1. k = 0, Vk has v vertices, which are affinely independent points of X (1 <= v <= n+1, but v = 1 is the easiest init).
   2. if conv(Vk) contains o, then return '0', else go to 3.
@@ -31,7 +31,7 @@ NB: 2. (resp. 3.) requires the computation of the projection of o onto Vk (resp.
 
 - round-offs errors or fractions with great denominators, due to the computation of the projection in 2. and 3.  
 
-### for problem 2.
+### for problem 1.
 
   1. k = 0, Vk has n+1 vertices.
   2. if conv(Vk) contains o, then return 'not separable', else go to 3.
