@@ -52,8 +52,9 @@ NB: 3. can be performed by applying recursively the whole algorithm for X = Vk.
 **problems**
 
 Determinant sign evaluation fails in degenerate cases (less than n affinely independant points). As a consequence: 
-- Vk must be initialized with n+1 affinely independent points (or n points and jumping to 4.) 
+- Vk must be initialized with n+1 affinely. 
 - The final polytope Vk* has n affinely independent points, even if the closest solution is a polytope of less than n affinely independant points.  
+Morevoer, the orientation of the n points of Vk* must be always the same. 
 
 ## on-line version
 
