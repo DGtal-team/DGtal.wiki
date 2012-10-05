@@ -39,9 +39,9 @@ Let a primitive H be defined as, given any T:
 
 1. H(T) = \neg F(T)
 
-2. H(T) = F(T) \cap G(T)
+2. H(T) = F(T) and G(T)
 
-3. H(T) = F(T) \cup G(T)
+3. H(T) = F(T) or G(T)
 
 Knowing the properties of F (and G), what are the properties of H ? 
 
