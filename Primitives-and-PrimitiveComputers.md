@@ -21,7 +21,7 @@ NB: A primitive F that is both LeftOrderedDecreasing and RightOrderedDecreasing 
 
 NB: For any T, T', T \subset T', T is _maximal_ iff F(T) and \neg F(T').
 In addition, given a strict ordering < on S and a primitive F that is OrderedDecreasing, 
-for any a_1 < ... < a_k < ... < a_l < ... < a_n elements of S, {a_i}_{i=k..l} is _maximal_ iff F({a_i}_{i=k..l}) and \neg F({a_i}_{i=(k-1)..(l+1)}).  
+for any a_1 < ... < a_k < ... < a_l < ... < a_n elements of S, {a_i}_{i=k..l} is _maximal_ iff F({a_i}_{i=k..l}) and \neg F({a_i}_{i=(k-1)..(l)}) and \neg F({a_i}_{i=(k)..(l+1)}).  
 
 
 Some are instance-properties (and implies operations).
@@ -36,11 +36,18 @@ Some could be inter-properties (with another primitive G)
 Algebra 
 
 Let a primitive H be defined as, given any T: 
-* H(T) = \neg F(T)
-* H(T) = F(T) \cap G(T)
-* H(T) = F(T) \cup G(T)
+
+1. H(T) = \neg F(T)
+
+2. H(T) = F(T) \cap G(T)
+
+3. H(T) = F(T) \cup G(T)
 
 Knowing the properties of F (and G), what are the properties of H ? 
+
+* In case 1., H is Increasing (resp. Decreasing) iff F is Increasing (resp. Decreasing).
+* In case 2.
+* In case 3.   
 
 The concept of primitive is thus very light:
 * `CPrimitive`: Inner types
