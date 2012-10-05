@@ -4,7 +4,7 @@ A "primitive" in discrete geometry is usually understood as some family of digit
 
 ## Properties of primitives
 
-A general approach to a primitive / shape family F is to define them as a function from subsets of a given set S to Bool. It is a function from the powerset of S to Bool, or equivalenty an element of the powerset of the powerset of S. In the finite case, it may also be seen as a subset of the lattice powerset.
+A general approach to a primitive / shape family F is to define them as a function from subsets of a given set S to Bool. It is a function from the powerset of S to Bool, or equivalently an element of the powerset of S. In the finite case, it may also be seen as a subset of the lattice powerset.
 
 Primitives are characterized by intra-properties. Some of this properties induces the presence of some operations, others are just semantic. Properties are tags either True or False.
 * Increasing: For any T, T' subsets of S, T \subset T' => F(T) <= F(T'). Ex: sets with more than k elements.
