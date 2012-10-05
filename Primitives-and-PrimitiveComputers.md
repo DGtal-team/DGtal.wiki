@@ -14,6 +14,8 @@ Primitives are characterized by intra-properties. Some of this properties induce
 * RightOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=1..n-1}) >= F({a_i}_{i=1..n}). Ex: connected digital straight segment.
 * HasBottom: F(\emptyset) is true.
 * HasTop: F(S) is true.
+* OrderedSpace: S has a strict ordering (what about cyclic ordering ?)
+
 
 
 Some are instance-properties (and implies operations).
@@ -26,9 +28,11 @@ Some could be inter-properties (with another primitive G)
 * IsConvertible: Given any T with F(T), a T' with G(T') is computable.
 
 The concept of primitive is thus very light:
-* `Primitive`: Inner types
+* `CPrimitive`: Inner types
   * Space: the type of S
   * Element: the type of each element of S
+  * should be Assignable, CopyConstructible.
+  * should be DefaultConstructible iff HasBottom.
 
 ## Objects that computes primitives
 
@@ -42,6 +46,23 @@ Objects that determines if T satisfies F(T) might use properties of F. They may 
 
 * `CFinitePrimitiveComputer` -> `CPrimitiveComputer`: The set T is finite. The object is also a `CConstRange`.
   * This requires PrimitiveTraits<Primitive>::Iterable
+  * Do we need to force a method template <ElementIt> create( ElementIt it, ElementIt itE ) : bool that creates F([it,itE]) ?
+
+* `CSegmentComputer` -> `CFinitePrimitiveComputer`: A variant where S has a strict ordering. 
+  * This requires PrimitiveTraits<Primitive>::OrderedSpace
+
+* `CIncrementalPrimitiveComputer` -> `CFinitePrimitiveComputer`: From T and F(T), this object can determine if F(T \cup t) for t \in S.
+  * extend( Element ) : bool
+  * isExtendable( Element ) const : bool
+  * This requires PrimitiveTraits<Primitive>::PartiallyDecreasing ?
+
+* `CAdditivePrimitiveComputer` -> `CIncrementalPrimitiveComputer`: From T and F(T), this object can determine if F(T \cup [it,itE]).
+  * extend( it, itE ) : bool
+  * isExtendable( it, itE ) const : bool
+  * This requires PrimitiveTraits<Primitive>::PartiallyDecreasing ?
+
+
+
 
 
 
