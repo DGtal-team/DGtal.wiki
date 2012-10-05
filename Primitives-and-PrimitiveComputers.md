@@ -12,10 +12,16 @@ Primitives are characterized by intra-properties. Some of this properties induce
 * PartiallyDecreasing: For any T={a_i}_{i=1..n} subset of S, there is a permutation s such that for all 1<=j<=n, F({a_s(i)}_{i=1..j-1}) >= F({a_s(i)}_{i=1..j}). Ex: connected piece of digital plane
 * LeftOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=2..n}) >= F({a_i}_{i=1..n}). Ex: connected digital straight segment.
 * RightOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=1..n-1}) >= F({a_i}_{i=1..n}). Ex: connected digital straight segment.
+* OrderedDecreasing: Given a strict ordering < on S, For any a_1 < ... < a_k < ... < a_l < ... < a_n elements of S, F({a_i}_{i=k..l}) >= F({a_i}_{i=1..n}). Ex: connected digital straight segment.
 * HasBottom: F(\emptyset) is true.
 * HasTop: F(S) is true.
 * OrderedSpace: S has a strict ordering (what about cyclic ordering ?)
 
+NB: A primitive F that is both LeftOrderedDecreasing and RightOrderedDecreasing is OrderedDecreasing. 
+
+NB: For any T, T', T \subset T', T is _maximal_ iff F(T) and \neg F(T').
+In addition, given a strict ordering < on S and a primitive F that is OrderedDecreasing, 
+for any a_1 < ... < a_k < ... < a_l < ... < a_n elements of S, {a_i}_{i=k..l} is _maximal_ iff F({a_i}_{i=k..l}) and \neg F({a_i}_{i=(k-1)..(l+1)}).  
 
 
 Some are instance-properties (and implies operations).
@@ -25,7 +31,16 @@ Some are instance-properties (and implies operations).
 
 Some could be inter-properties (with another primitive G)
 * Inclusion: for any T, F(T) <= G(T). Ex: connected digital straight segments are included in arbitrary digital straight segment. Naive planes are included in unconnected planes Connected digital straight segments are included in connected digital circular arcs.
-* IsConvertible: Given any T with F(T), a T' with G(T') is computable.
+* IsConvertible: Given any T with F(T), a T' with G(T') is computable. 
+
+Algebra 
+
+Let a primitive H be defined as, given any T: 
+* H(T) = \neg F(T)
+* H(T) = F(T) \cap G(T)
+* H(T) = F(T) \cup G(T)
+
+Knowing the properties of F (and G), what are the properties of H ? 
 
 The concept of primitive is thus very light:
 * `CPrimitive`: Inner types
