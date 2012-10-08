@@ -10,9 +10,8 @@ Primitives are characterized by intra-properties. Some of this properties induce
 * Increasing: For any T, T' subsets of S, T \subset T' => F(T) <= F(T'). Ex: sets with more than k elements.
 * Decreasing: For any T, T' subsets of S, T \subset T' => F(T) >= F(T'). Ex: piece of digital straight line, piece of digital plane (not necessarily connected)
 * PartiallyDecreasing: For any T={a_i}_{i=1..n} subset of S, there is a permutation s such that for all 1<=j<=n, F({a_s(i)}_{i=1..j-1}) >= F({a_s(i)}_{i=1..j}). Ex: connected piece of digital plane
-* LeftOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=2..n}) >= F({a_i}_{i=1..n}). Ex: visibility cone (whose apex is set to the first point a_1), 
-connected path, connected digital straight segment. 
-* RightOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=1..n-1}) >= F({a_i}_{i=1..n}). Ex: connected path, connected digital straight segment.
+* LeftOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=2..n}) >= F({a_i}_{i=1..n}). Ex: connected path, connected digital straight segment. 
+* RightOrderedDecreasing: Given a strict ordering < on S, For any a_1 < a_2 < ... < a_n elements of S, F({a_i}_{i=1..n-1}) >= F({a_i}_{i=1..n}). Ex: visibility cone (whose apex is set to the first point a_1), connected path, connected digital straight segment.
 * LeftRightOrderedDecreasing: Given a strict ordering < on S, For any a_1 < ... < a_k < ... < a_l < ... < a_n elements of S, F({a_i}_{i=k..l}) >= F({a_i}_{i=1..n}). Ex: connected path, connected digital straight segment.
 * HasBottom: F(\emptyset) is true.
 * HasTop: F(S) is true.
@@ -98,7 +97,7 @@ Objects that determines if T satisfies F(T) might use properties of F. They may 
   * This requires PrimitiveTraits<Primitive>::OrderedSpace
 
 * `CForwardSegmentComputer` -> `CSegmentComputer` 
-  * This requires PrimitiveTraits<Primitive>::LeftOrderedDecreasing
+  * This requires PrimitiveTraits<Primitive>::RightOrderedDecreasing
 
 ## Example of primitive computers
 
@@ -112,7 +111,7 @@ Objects that determines if T satisfies F(T) might use properties of F. They may 
 
 * For OrderedSpace
   * GreedySegmentation<ConstIterator, SegmentComputer>
-    * This requires that SegmentComputer is at least a model of CForwardSegmentComputer (ie. the segment is LeftOrderedDecreasing). 
+    * This requires that SegmentComputer is at least a model of CForwardSegmentComputer (ie. the segment is RightOrderedDecreasing). 
   * SaturatedSegmentation<ConstIterator, SegmentComputer>
     * This requires that SegmentComputer is at least a model of CForwardSegmentComputer and that the segment is LeftRightOrderedDecreasing to test the maximality.  
 
