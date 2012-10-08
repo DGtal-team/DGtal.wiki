@@ -1,0 +1,34 @@
+
+The aim of this page is to refine the concepts associated with distances, metrics and separable metrics used in the volumetric package.
+
+
+# `CDistance`
+* Point: type of points 
+* Value: distance value unsigned scalar type
+* should have a method `distance(x,y)` returning a instance of `Value` for a pair of points x,y
+* Semantic:
+  * distance(x,x) == NumberTraits<Value>::ZERO;
+  * distance(x,y) >= 0; (ok if Value is unsigned)
+
+#`CMetric`
+* Refinement of CDistance such that distance(x,z) <= distance(x,y) + distance(y,z)
+
+#`CSeparableMetric`
+* Refinement of CMetric
+* Must have the "separability" propoerty (for a straight line _l_ and two points _x_ and _y_, intersection of Voronoi cells with _l_ is consistent with the order of orthogonal projection of _x_,_y_ onto _l_).
+* example of modeles: l_p metrics, l_infty, chamfer metrics...
+
+
+# Algorithms
+
+## Voronoi map
+
+## Distance Transform
+
+## Power map
+
+## Reverse DT
+
+## Medial Axis
+
+## Out-of core stuffs
