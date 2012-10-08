@@ -50,6 +50,8 @@ Knowing the properties of F (and G), what are the properties of H ?
 * In case 3), idem   
 Ex: given a strict ordering < on S, a connected path is LeftRightOrderedDecreasing, a digital straight segment is LeftRightOrderedDecreasing and a connected digital straight segment is thus LeftRightOrderedDecreasing.  
 
+## Concept of primitive
+
 The concept of primitive is thus very light:
 * `CPrimitive`: Inner types
   * Space: the type of S
@@ -57,7 +59,18 @@ The concept of primitive is thus very light:
   * should be Assignable, CopyConstructible.
   * should be DefaultConstructible iff HasBottom.
 
-## Objects that computes primitives
+## Example of primitives
+
+* DSL
+* DSS (there exists a containing DSL)
+* k-connected DSS. Note that the arithmetical thickness and k can be independent:
+  * 0-connected and \omega = max(|a|+|b|)
+  * 0-connected and \omega = max(|a|+|b|)+1 (tangent word) 
+  * 0-connected and threshold >= \omega >= max(|a|+|b|)+1 (blurred or thick segment)
+  * idem for 1-adjacency and \omega = |a|+|b|
+*
+
+## Objects that compute primitives
 
 Objects that determines if T satisfies F(T) might use properties of F. They may also offer a variety of services to check F(T): offline, incremental, dynamic, etc. These objects are called PrimitiveComputers.
 
@@ -71,9 +84,6 @@ Objects that determines if T satisfies F(T) might use properties of F. They may 
   * This requires PrimitiveTraits<Primitive>::Iterable
   * Do we need to force a method template <ElementIt> create( ElementIt it, ElementIt itE ) : bool that creates F([it,itE]) ?
 
-* `CSegmentComputer` -> `CFinitePrimitiveComputer`: A variant where S has a strict ordering. 
-  * This requires PrimitiveTraits<Primitive>::OrderedSpace
-
 * `CIncrementalPrimitiveComputer` -> `CFinitePrimitiveComputer`: From T and F(T), this object can determine if F(T \cup t) for t \in S.
   * extend( Element ) : bool
   * isExtendable( Element ) const : bool
@@ -84,8 +94,27 @@ Objects that determines if T satisfies F(T) might use properties of F. They may 
   * isExtendable( it, itE ) const : bool
   * This requires PrimitiveTraits<Primitive>::PartiallyDecreasing ?
 
+* `CSegmentComputer` -> `CFinitePrimitiveComputer`: A variant where S has a strict ordering. 
+  * This requires PrimitiveTraits<Primitive>::OrderedSpace
 
+* `CForwardSegmentComputer` -> `CSegmentComputer` 
+  * This requires PrimitiveTraits<Primitive>::LeftOrderedDecreasing
 
+## Example of primitive computers
+
+* ArithmeticalDSS
+* ArithmeticalDSS3d
+* CombinatorialDSS
+* GeometricalDSS 
+* GeometricalDCA
+
+## Objects that use primitive computers
+
+* For OrderedSpace
+  * GreedySegmentation<ConstIterator, SegmentComputer>
+    * This requires that SegmentComputer is at least a model of CForwardSegmentComputer (ie. the segment is LeftOrderedDecreasing). 
+  * SaturatedSegmentation<ConstIterator, SegmentComputer>
+    * This requires that SegmentComputer is at least a model of CForwardSegmentComputer and that the segment is LeftRightOrderedDecreasing to test the maximality.  
 
 
 
