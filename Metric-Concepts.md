@@ -29,16 +29,23 @@ _example of models_: l_p metrics, l_infty, chamfer metrics...
 
 # Algorithms
 
-## Voronoi map
+
 
 ## Distance Transform
 
- - for CLocalDistance: Dijkstra like propagation algorithm, sub mask raster scan approach
+ - for CLocalDistance: Dijkstra-like propagation algorithm, sub mask raster scan approach
  - for CSeparableMetric: separable decomposition
 
+## Voronoi map
+
+  - Ok for CSeperableMetric
+  - Should be ok for Dijkstra-like algorithms
+
 ## Power map
+May be specific for l_p metrics
 
 ## Reverse DT
+Problem setting: given a set of points+distance, reconstruct the shape defined as the union of balls (for the given distance/metric)
 
 ## Medial Axis
 
