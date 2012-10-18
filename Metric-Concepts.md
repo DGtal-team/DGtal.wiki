@@ -14,7 +14,6 @@ _example of local distance_: chamfer masks, FMM distance, ...
 * Refinement of CLocalDistance
 * should have a method `distance(x,y)` returning a instance of `Value` for a pair of points x,y
 * Semantic:
-  * distance(x,x) == NumberTraits<Value>::ZERO;
   * distance(x,y) >= 0; (ok if Value is unsigned)
 
 #`CMetric`
