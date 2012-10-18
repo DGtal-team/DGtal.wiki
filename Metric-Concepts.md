@@ -1,10 +1,17 @@
-
 The aim of this page is to refine the concepts associated with distances, metrics and separable metrics used in the volumetric package.
 
-
-# `CDistance`
+# `CLocalDistance`
 * Point: type of points 
 * Value: distance value unsigned scalar type
+* should have a method `distanceNe(x,nx)` returning a instance of `Value` for a pair of points x,nx where nx is a neighbor of x 
+* Semantic:
+  * distance(x,x) == NumberTraits<Value>::ZERO;
+  * distance(x,nx) >= 0; (ok if Value is unsigned)
+
+_example of local distance_: chamfer masks, FMM distance, ...
+
+# `CDistance`
+* Refinement of CLocalDistance
 * should have a method `distance(x,y)` returning a instance of `Value` for a pair of points x,y
 * Semantic:
   * distance(x,x) == NumberTraits<Value>::ZERO;
@@ -16,7 +23,8 @@ The aim of this page is to refine the concepts associated with distances, metric
 #`CSeparableMetric`
 * Refinement of CMetric
 * Must have the "separability" propoerty (for a straight line _l_ and two points _x_ and _y_, intersection of Voronoi cells with _l_ is consistent with the order of orthogonal projection of _x_,_y_ onto _l_).
-* example of modeles: l_p metrics, l_infty, chamfer metrics...
+
+_example of models_: l_p metrics, l_infty, chamfer metrics...
 
 
 # Algorithms
@@ -24,6 +32,9 @@ The aim of this page is to refine the concepts associated with distances, metric
 ## Voronoi map
 
 ## Distance Transform
+
+ - for CLocalDistance: Dijkstra like propagation algorithm, sub mask raster scan approach
+ - for CSeparableMetric: separable decomposition
 
 ## Power map
 
