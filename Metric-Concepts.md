@@ -19,6 +19,12 @@ _example of local distance_: chamfer masks, FMM distance, ...
 #`CMetric`
 * Refinement of CDistance such that distance(x,z) <= distance(x,y) + distance(y,z)
 
+#`CNorm`
+* Refinement of CMetric such that 
+  * distance(l.x,l.y) = |l|.distance(x,y)
+  * distance(x+u,y+u) = distance(x,y)
+  
+
 #`CSeparableMetric`
 * Refinement of CMetric
 * Must have the "separability" property (for a straight line _l_ and two points _x_ and _y_, intersection of Voronoi cells with _l_ is consistent with the order of orthogonal projection of _x_,_y_ onto _l_).
