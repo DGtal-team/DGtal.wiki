@@ -7,7 +7,7 @@ Following  [wikipedia/mathworld](http://en.wikipedia.org/wiki/Metric_(mathematic
 * Value: distance value unsigned scalar type
 * should have a method `distanceNe(x,nx)` returning a instance of `Value` for a pair of points x,nx where nx is a neighbor of x 
 * Semantic:
-  * distance(x,x) == NumberTraits<Value>::ZERO;
+  * distance(x,y) == NumberTraits<Value>::ZERO if and only if x==y
   * distance(x,nx) >= 0; (ok if Value is unsigned)
 
 _example of local distance_: chamfer masks, FMM distance, ...
