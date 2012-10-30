@@ -1,6 +1,8 @@
 The aim of this page is to refine the concepts associated with distances, metrics and separable metrics used in the volumetric package.
 
-# `CLocalDistance`
+Following  [wikipedia/mathworld](http://en.wikipedia.org/wiki/Metric_(mathematics)) definitions:
+
+# `CLocalPremetric`
 * Point: type of points 
 * Value: distance value unsigned scalar type
 * should have a method `distanceNe(x,nx)` returning a instance of `Value` for a pair of points x,nx where nx is a neighbor of x 
@@ -10,14 +12,14 @@ The aim of this page is to refine the concepts associated with distances, metric
 
 _example of local distance_: chamfer masks, FMM distance, ...
 
-# `CDistance`
-* Refinement of CLocalDistance
+# `CPremetric`
+* Refinement of CLocalPremetric
 * should have a method `distance(x,y)` returning a instance of `Value` for a pair of points x,y
 * Semantic:
   * distance(x,y) >= 0; (ok if Value is unsigned)
 
 #`CMetric`
-* Refinement of CDistance such that distance(x,z) <= distance(x,y) + distance(y,z)
+* Refinement of CPremetric such that distance(x,z) <= distance(x,y) + distance(y,z)
 
 #`CNorm`
 * Refinement of CMetric such that 
