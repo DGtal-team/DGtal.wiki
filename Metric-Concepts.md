@@ -21,7 +21,8 @@ _example of local distance_: chamfer masks, FMM distance, ...
 #`CMetric`
 * Refinement of CPremetric such that distance(x,z) <= distance(x,y) + distance(y,z)
 
-#`CNorm`
+#`CMetricInducedByNorm`
+* x,y belong to a vector space.
 * Refinement of CMetric such that 
   * distance(l.x,l.y) = |l|.distance(x,y)
   * distance(x+u,y+u) = distance(x,y)
