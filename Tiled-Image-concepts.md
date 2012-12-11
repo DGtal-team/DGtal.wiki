@@ -40,7 +40,7 @@ Fonctions :
 
 - nextDomain : permet d’accéder au domaine Di suivant
 
-## CTileImageFactory
+## CSubImageFactory
 
 **Objectifs**: retourne une sous-image DGtal d'une image virtuelle. Doit avoir une methode `requestSubImage` qui étant donné un (sous) domaine, retourne une pointeur vers un conteneur d'image associant les points du sous-domaine aux valeurs dans l'image virtuelle à ces points (Sous-domaine x Value) 
 
