@@ -54,7 +54,7 @@ Fonctions :
  - `Domain`: type du domaine
  - `Image``: type image
 
-** Interface**
+**Interface**
  - constructor
  - `Image * requestImage(const Domain &aDomain)` 
 
