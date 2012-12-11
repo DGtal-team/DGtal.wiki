@@ -40,9 +40,9 @@ Fonctions :
 
 - nextDomain : permet d’accéder au domaine Di suivant
 
-## CSubImageFactory
+## CImageFactory
 
-**Objectifs**: retourne une sous-image DGtal d'une image virtuelle. Doit avoir une methode `requestSubImage` qui étant donné un (sous) domaine, retourne une pointeur vers un conteneur d'image associant les points du sous-domaine aux valeurs dans l'image virtuelle à ces points (Sous-domaine x Value) 
+**Objectifs**: retourne une image DGtal. Doit avoir une methode `requestImage` qui étant donné un domaine, retourne une pointeur vers un conteneur d'image associant les points du domaine à des  valeurs à ces points (Domaine x Value) 
 
 **Modèles de ce concept**
   
@@ -51,13 +51,12 @@ Fonctions :
  - ...
 
 **Inner type du concept**
- - `Image` : type image virtuelle
- - `SubDomain`: meme type que Image::Domain ?
- - `SubImage``: type sous-image
+ - `Domain`: type du domaine
+ - `Image``: type image
 
-**Interface
+** Interface**
  - constructor
- - `SubImage * requestSubImage(const SubDomain &aSubDomain)` 
+ - `Image * requestImage(const Domain &aDomain)` 
 
 
 ***
