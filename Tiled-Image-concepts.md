@@ -40,9 +40,27 @@ Fonctions :
 
 - nextDomain : permet d’accéder au domaine Di suivant
 
-## TileImageFactory
+## CTileImageFactory
 
-Paramètres template de la classe :
+**Objectifs**: retourne une sous-image DGtal d'une image virtuelle. Doit avoir une methode `requestSubImage` qui étant donné un (sous) domaine, retourne une pointeur vers un conteneur d'image associant les points du sous-domaine aux valeurs dans l'image virtuelle à ces points (Sous-domaine x Value) 
+
+**Modèles de ce concept**
+  
+ - mécanisme de chargement fichier par bloc
+ - image virtuelle implicite,
+ - ...
+
+**Inner type du concept**
+ - `Image` : type image virtuelle
+ - `SubDomain`: meme type que Image::Domain ?
+ - `SubImage``: type sous-image
+
+**Interface
+ - constructor
+ - `SubImage * requestSubImage(const SubDomain &aSubDomain)` 
+
+
+***
 
 - un domaine DFactory (le domaine DFactory doit être un sous-domaine du domaine DFile, cf. ci-dessous)
 - le type souhaité pour la valeur des points de l’image (au sens DGtal) retournée (ex. : unsigned char), ce type servira à définir le type Image (ex. : typedef ImageContainerBySTLVector< DFactory, unsigned char> Image;)
