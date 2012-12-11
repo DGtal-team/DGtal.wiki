@@ -1,8 +1,8 @@
-Tiled Image concepts
+## Tiled Image concepts
 
 L’idée principale est de fournir un adaptateur d’image pour les grands conteneurs (par exemple : hdf5, netcdf,…) sous la forme d’images tuilées.
 
-Notations & Concepts
+## Notations & Concepts
 
 TileImageAdapter (avec en template un TileImagePolicy et un TileImageFactory)
 
@@ -14,7 +14,7 @@ TileImageAdapter (avec en template un TileImagePolicy et un TileImageFactory)
 - constRange permet de parcourir séquentiellement (via la Policy) le range des domaines Di
 - Range fonctionne identiquement à constRange
 
-TileImagePolicy
+## TileImagePolicy
 
 Note : le domaine DFile de la classe TileImageFactory est la réunion de tous les sous-domaines Di du TileImagePolicy.
 
@@ -40,7 +40,7 @@ Fonctions :
 
 - nextDomain : permet d’accéder au domaine Di suivant
 
-TileImageFactory
+## TileImageFactory
 
 Paramètres template de la classe :
 
