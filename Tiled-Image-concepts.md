@@ -59,6 +59,6 @@ Fonctions :
 - requestImage : retourne une image (au sens DGtal) pour le domaine DFactory donné en paramètre de la classe
 
 
-Examples of models
+## Examples of models
 
 …
