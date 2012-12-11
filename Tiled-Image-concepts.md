@@ -4,7 +4,7 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 
 ## Notations & Concepts
 
-## TileImageAdapter (avec en template un TileImagePolicy et un TileImageFactory)
+## TiledImageAdapter (avec en template un TileImagePolicy et un TileImageFactory)
 
 - Value est la valeur du point p
 
