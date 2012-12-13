@@ -2,20 +2,33 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 
 ## Notations & Concepts
 
-## TiledImageAdapter (avec en template un TileImagePolicy et un TileImageFactory)
+## CTiledImageAdapter
 
-- Value est la valeur du point p
+**Objectifs**: définit une image virtuelle tuilée de domaine D. Les images tuilées i ne se chevauchent pas et la réunion de tous les domaines Di est le domaine D.
+CTiledImageAdapter est une extension de CImage.
 
-- l’opérateur () est défini comme ceci pour tout point p appartenant à DFile (cf. TileImageFactory) : demander à la Policy la valeur du point p
-- setValue fonctionne identiquement à l’opérateur () mais pour écrire la valeur du point p
+**Modèles de ce concept**
+  
+ - c colonnes, l lignes : Di calculés,
+ - Di définit explicitement dans une STLVector permettant ainsi entière liberté sur la taille et la position des tuiles,
+ - ...
 
-- constRange permet de parcourir séquentiellement (via la Policy) le range des domaines Di
-- Range fonctionne identiquement à constRange
+**Interface**
+ - constructor
+ - `const Domain & domain() const` 
+
+ - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
+ - `Range range()` : idem
+
+ - `Value operator()(const Point & aPoint) const` : si aPoint appartient au domaine courant Dc alors on retourne la valeur de l’image courante pour le point aPoint sinon on demande l’accès à l’image-i via la fonction requestImage de CTiledImagePolicy et on change le domaine courant Dc ainsi que l’image courante
+ - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
+
+ - `Domain * nextDomain()` : retourne le domaine Di suivant
 
 ## CTiledImagePolicy
 
-**Objectifs**: définit une politique de cache d'images tuilées. Retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
-Cette image est soit déjà dans le cache, soit demandée à une classe du concept CImageFactory puis mise elle aussi en cache.
+**Objectifs**: définit une politique de cache d'images tuilées. Retourne une image DGtal qui est soit déjà dans le cache, soit demandée à une classe du concept CImageFactory puis mise elle aussi en cache.
+Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
 
 **Modèles de ce concept**
   
@@ -30,34 +43,7 @@ Cette image est soit déjà dans le cache, soit demandée à une classe du conce
 
 **Interface**
  - constructor
- - `Image * requestImage(const Domain &aDomain)` 
-
-***
-
-
-Note : le domaine DFile de la classe TileImageFactory est la réunion de tous les sous-domaines Di du TileImagePolicy.
-
-Paramètres du constructeur :
-
-- la liste de tous les domaines Di (explicite ou calculée)
-
-Variables membres :
-
-- Dc le domaine courant
-- image-c : l’image courante
-- la liste des images-i disponibles en mémoire
-
-Fonctions :
-
-- setPolicy : permet de positionner la Policy (ex. : 1 image, n images, les images voisines…)
-- getPolicy : permet de récupérer la Policy
-
-- getValue : si p appartient au domaine courant Dc alors on retourne la valeur de l’image courante pour le point p sinon on demande l’accès à l’image-i via getImage-i et on change le domaine courant Dc ainsi que l’image courante image-c
-- setValue : fonctionne identiquement à getValue mais pour écrire la valeur du point p
-
-- getImage-i : retourne l’image-i (soit elle est disponible en mémoire, soit on la demande à la Factory et on la garde en mémoire, suivant la Policy)
-
-- nextDomain : permet d’accéder au domaine Di suivant
+ - `Image * requestImage(const Domain &aDomain)`
 
 ## CImageFactory
 
