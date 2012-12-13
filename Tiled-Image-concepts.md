@@ -42,39 +42,21 @@ Fonctions :
 
 ## CImageFactory
 
-**Objectifs**: retourne une image DGtal. Doit avoir une methode `requestImage` qui étant donné un domaine, retourne une pointeur vers un conteneur d'image associant les points du domaine à des  valeurs à ces points (Domaine x Value) 
+**Objectifs**: retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value) 
 
 **Modèles de ce concept**
   
- - mécanisme de chargement fichier par bloc
+ - mécanisme de chargement fichier par bloc (ex.: hdf5)
  - image virtuelle implicite,
  - ...
 
 **Inner type du concept**
  - `Domain`: type du domaine
- - `Image``: type image
+ - `Image`: type de l'image
 
 **Interface**
  - constructor
  - `Image * requestImage(const Domain &aDomain)` 
-
-
-***
-
-- un domaine DFactory (le domaine DFactory doit être un sous-domaine du domaine DFile, cf. ci-dessous)
-- le type souhaité pour la valeur des points de l’image (au sens DGtal) retournée (ex. : unsigned char), ce type servira à définir le type Image (ex. : typedef ImageContainerBySTLVector< DFactory, unsigned char> Image;)
-
-Paramètres du constructeur :
-
-- un booléen DataFile pour savoir si on travaille avec une ressource de type fichier ou une forme implicite. Si DataFile=true, DFile est le domaine du fichier image
-
-- le nom du fichier si DataFile=true
-- la taille souhaitée du domaine DFile si DataFile=false
-
-Fonctions :
-
-- requestImage : retourne une image (au sens DGtal) pour le domaine DFactory donné en paramètre de la classe
-
 
 ## Examples of models
 
