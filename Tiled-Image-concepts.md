@@ -1,6 +1,4 @@
-## Tiled Image concepts
-
-L’idée principale est de fournir un adaptateur d’image pour les grands conteneurs (par exemple : hdf5, netcdf,…) sous la forme d’images tuilées.
+L’idée principale est de fournir un adaptateur d’image pour les grands conteneurs (par exemple : hdf5, netcdf, ...) sous la forme d’images tuilées.
 
 ## Notations & Concepts
 
@@ -60,4 +58,4 @@ Fonctions :
 
 ## Examples of models
 
-…
+...
