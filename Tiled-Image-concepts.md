@@ -4,32 +4,32 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 
 ## CTiledImageAdapter
 
-**Objectifs**: définit une image virtuelle tuilée de domaine D. Les images tuilées i ne se chevauchent pas et la réunion de tous les domaines Di est le domaine D.
+**Objectifs**: définit une image virtuelle tuilée de domaine D. Les tuiles i ne se chevauchent pas et la réunion de tous les domaines Di est le domaine D.
 CTiledImageAdapter est une extension de CImage.
 
 **Modèles de ce concept**
   
  - c colonnes, l lignes : Di calculés,
- - Di définit explicitement dans une STLVector permettant ainsi entière liberté sur la taille et la position des tuiles,
+ - Di définis explicitement dans une STLVector autorisant ainsi une entière liberté sur la taille et la position des tuiles,
  - ...
 
 **Inner type du concept**
- - `TiledImagePolicy`: type de policy (CTiledImagePolicy)
- - `ImageFactory`: type de factory (CImageFactory)
- - `Domain`: type du domaine
- - `Dc`: type du domaine courant
+ - `TiledImagePolicy`: type de policy (cf. CTiledImagePolicy ci-dessous)
+ - `ImageFactory`: type de factory (cf. CImageFactory ci-dessous)
+ - `D`: type du domaine de l'image virtuelle tout entière
+ - `Dc`: type du domaine de la tuile courante
 
 **Interface**
  - constructor
- - `const Domain & domain() const` 
+ - `const Domain & domain() const` : retourne le domaine D
 
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si aPoint appartient au domaine courant Dc alors on retourne la valeur de l’image courante pour le point aPoint sinon on demande l’accès à l’image-i via la fonction `requestImage` de TiledImagePolicyet on change le domaine courant Dc ainsi que l’image courante
+ - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient au domaine courant Dc on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. Retourne ensuite dans tous les cas la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy.
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
- - `Domain * nextDomain()` : retourne le domaine Di suivant
+ - `Domain * nextDomain()` : retourne le domaine Di suivant de Dc
 
 ## CTiledImagePolicy
 
@@ -39,8 +39,8 @@ Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un
 **Modèles de ce concept**
   
  - simple sauvegarde de la dernière image courante,
- - sauvegarde de la liste des n dernière images (STLVector) triées par fréquence d'accès,
- - sauvegarde de la liste des 8 images voisines (STLMap) de la dernière image courante
+ - sauvegarde de la dernière image courante et de la liste des n dernière images (STLVector) triées par fréquence d'accès,
+ - sauvegarde de la dernière image courante et de la liste des 8 images voisines (STLMap) de la dernière image courante
  - ...
 
 **Inner type du concept**
