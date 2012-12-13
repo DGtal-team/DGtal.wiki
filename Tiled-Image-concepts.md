@@ -13,6 +13,12 @@ CTiledImageAdapter est une extension de CImage.
  - Di définit explicitement dans une STLVector permettant ainsi entière liberté sur la taille et la position des tuiles,
  - ...
 
+**Inner type du concept**
+ - `TiledImagePolicy`: type de policy (CTiledImagePolicy)
+ - `ImageFactory`: type de factory (CImageFactory)
+ - `Domain`: type du domaine
+ - `Dc`: type du domaine courant
+
 **Interface**
  - constructor
  - `const Domain & domain() const` 
@@ -20,7 +26,7 @@ CTiledImageAdapter est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si aPoint appartient au domaine courant Dc alors on retourne la valeur de l’image courante pour le point aPoint sinon on demande l’accès à l’image-i via la fonction requestImage de CTiledImagePolicy et on change le domaine courant Dc ainsi que l’image courante
+ - `Value operator()(const Point & aPoint) const` : si aPoint appartient au domaine courant Dc alors on retourne la valeur de l’image courante pour le point aPoint sinon on demande l’accès à l’image-i via la fonction `requestImage` de TiledImagePolicyet on change le domaine courant Dc ainsi que l’image courante
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
  - `Domain * nextDomain()` : retourne le domaine Di suivant
