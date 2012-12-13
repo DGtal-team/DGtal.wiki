@@ -12,7 +12,28 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 - constRange permet de parcourir séquentiellement (via la Policy) le range des domaines Di
 - Range fonctionne identiquement à constRange
 
-## TileImagePolicy
+## CTiledImagePolicy
+
+**Objectifs**: définit une politique de cache d'images tuilées. Retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
+Cette image est soit déjà dans le cache, soit demandée à une classe du concept CImageFactory puis mise elle aussi en cache.
+
+**Modèles de ce concept**
+  
+ - simple sauvegarde de la dernière image courante,
+ - sauvegarde de la liste des n dernière images (STLVector) triées par fréquence d'accès,
+ - sauvegarde de la liste des 8 images voisines (STLMap) de la dernière image courante
+ - ...
+
+**Inner type du concept**
+ - `Domain`: type du domaine
+ - `Image`: type de l'image
+
+**Interface**
+ - constructor
+ - `Image * requestImage(const Domain &aDomain)` 
+
+***
+
 
 Note : le domaine DFile de la classe TileImageFactory est la réunion de tous les sous-domaines Di du TileImagePolicy.
 
@@ -40,7 +61,7 @@ Fonctions :
 
 ## CImageFactory
 
-**Objectifs**: retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value) 
+**Objectifs**: retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
 
 **Modèles de ce concept**
   
