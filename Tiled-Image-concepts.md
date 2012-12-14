@@ -2,10 +2,10 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 
 ## Notations & Concepts
 
-## CTiledImageAdapter
+## CTiledImage
 
 **Objectifs**: définit une image virtuelle tuilée de domaine D. Les tuiles i ne se chevauchent pas et la réunion de tous les domaines Di des tuiles est le domaine D.
-CTiledImageAdapter est une extension de CImage.
+CTiledImage est une extension de CImage.
 
 **Modèles de ce concept**
   
@@ -14,7 +14,7 @@ CTiledImageAdapter est une extension de CImage.
  - ...
 
 **Inner type du concept**
- - `TiledImagePolicy`: type de policy (cf. CTiledImagePolicy ci-dessous)
+ - `ImageCache`: type de cache (cf. CImageCache ci-dessous)
  - `ImageFactory`: type de factory (cf. CImageFactory ci-dessous)
  - `D`: type du domaine de l'image virtuelle tout entière
 
@@ -30,17 +30,22 @@ CTiledImageAdapter est une extension de CImage.
 
  - `Domain * nextDomain()` : retourne le domaine Di suivant de Dc
 
-## CTiledImagePolicy
+## CImageCache
 
-**Objectifs**: définit une politique de cache d'images tuilées. Retourne une image DGtal qui est soit déjà dans le cache, soit demandée à une classe du concept CImageFactory puis mise elle aussi en cache.
-Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
+**Objectifs**: définit une politique de mémoire cache d'images tuilées ainsi que des fonctions d'accès en lecture, écriture et mise à jour de cache.
 
 **Modèles de ce concept**
   
+ Read selectors:
  - simple sauvegarde de la dernière image courante,
- - sauvegarde de la dernière image courante et de la liste des n dernière images (STLVector) triées par fréquence d'accès,
- - sauvegarde de la dernière image courante et de la liste des 8 images voisines (STLMap) de la dernière image courante
+ - FIFO (First In First Out),
+ - LRU (Least Recently Used) qui mémorise la liste des derniers éléments accédés,
+ - sauvegarde de la liste des 8 images voisines (STLMap ?) de la dernière image courante
  - ...
+
+ Write selectors:
+ - écriture immédiate (write-through) : la donnée est écrite à la fois dans le cache et dans la mémoire principale,
+ - écriture différée (write-back) : l'information n'est écrite dans la mémoire principale que lorsque la ligne disparaît du cache.
 
 **Inner type du concept**
  - `Domain`: type du domaine
@@ -48,7 +53,9 @@ Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un
 
 **Interface**
  - constructor
- - `Image * requestImage(const Domain &aDomain)`
+ - `bool read(const Point &aPoint, Value &aValue) const` : si aPoint appartient à une image du cache, la fonction retourne true et aValue contient la valeur de aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
+ - `bool write(const Point &aPoint, const Value &aValue)` : si aPoint appartient à une image du cache, la fonction retourne true et aValue est écrite pour le point aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
+ - `update(const Domain &aDomain)` : met en cache l'image de domaine aDomain en appliquant la politique de cache
 
 ## CImageFactory
 
