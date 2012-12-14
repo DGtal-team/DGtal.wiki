@@ -25,10 +25,10 @@ CTiledImage est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient pas au domaine courant (Dc, le domaine de la 'dernière' tuile courante) on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. On retourne ensuite la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy avec pour paramètre le domaine courant
+ - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(findSubDomain(const Point & aPoint)) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
- - `Domain * nextDomain()` : retourne le domaine Di suivant de Dc
+ - `Domain * findSubDomain(const Point & aPoint) const` : retourne le domaine Di contenant le point aPoint
 
 ## CImageCache
 
@@ -45,8 +45,8 @@ CTiledImage est une extension de CImage.
  - ...
 
 ***Write selectors:***
- - écriture immédiate (write-through) : donnée écrite à la fois dans le cache et dans la mémoire principale,
- - écriture différée (write-back) : donnée écrite dans la mémoire principale que lorsque l'image disparaît du cache.
+ - WT (write-through, écriture immédiate) : donnée écrite à la fois dans le cache et dans la mémoire principale,
+ - WB (write-back, écriture différée) : donnée écrite dans la mémoire principale que lorsque l'image disparaît du cache.
 
 **Inner type du concept**
  - `Domain`: type du domaine
