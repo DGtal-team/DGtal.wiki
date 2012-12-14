@@ -17,7 +17,6 @@ CTiledImageAdapter est une extension de CImage.
  - `TiledImagePolicy`: type de policy (cf. CTiledImagePolicy ci-dessous)
  - `ImageFactory`: type de factory (cf. CImageFactory ci-dessous)
  - `D`: type du domaine de l'image virtuelle tout entière
- - `Dc`: type du domaine de la tuile courante
 
 **Interface**
  - constructor
@@ -26,7 +25,7 @@ CTiledImageAdapter est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient pas au domaine courant Dc on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. On retourne ensuite la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy.
+ - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient pas au domaine courant (Dc, le domaine de la 'dernière' tuile courante) on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. On retourne ensuite la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy avec pour paramètre le domaine courant
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
  - `Domain * nextDomain()` : retourne le domaine Di suivant de Dc
