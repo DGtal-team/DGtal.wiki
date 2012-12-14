@@ -36,7 +36,7 @@ CTiledImage est une extension de CImage.
 
 **Modèles de ce concept**
   
- Read selectors:
+ 1. Read selectors:
  - LAST : sauvegarde la dernière image courante,
  - FIFO (First In First Out) : efface les images dans l'ordre où elles sont arrivées dans la mémoire cache,
  - LRU (Least Recently Used) : mémorise la liste des dernières images accédées,
@@ -44,7 +44,7 @@ CTiledImage est une extension de CImage.
  - NEIGHBORS : mémorise la liste des 8 images voisines de la dernière image courante ainsi que cette dernière,
  - ...
 
- Write selectors:
+ 2. Write selectors:
  - écriture immédiate (write-through) : donnée écrite à la fois dans le cache et dans la mémoire principale,
  - écriture différée (write-back) : donnée écrite dans la mémoire principale que lorsque l'image disparaît du cache.
 
