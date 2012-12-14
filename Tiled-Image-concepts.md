@@ -28,13 +28,14 @@ CTiledImage est une extension de CImage.
  - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(findSubDomain(const Point & aPoint)) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
+ - const domainIterator &di
  - `Domain * findSubDomain(const Point & aPoint) const` : retourne le domaine Di contenant le point aPoint
 
 ## CImageCache
 
 **Objectifs**: définit une politique de mémoire cache d'images ainsi que des fonctions d'accès en lecture, écriture et mise à jour de cache.
 
-**Modèles de ce concept**
+**Sélecteurs de ce concept**
   
 ***Read selectors:***
  - LAST : sauvegarde la dernière image courante,
