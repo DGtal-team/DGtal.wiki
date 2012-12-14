@@ -4,13 +4,13 @@ L’idée principale est de fournir un adaptateur d’image pour les grands cont
 
 ## CTiledImageAdapter
 
-**Objectifs**: définit une image virtuelle tuilée de domaine D. Les tuiles i ne se chevauchent pas et la réunion de tous les domaines Di est le domaine D.
+**Objectifs**: définit une image virtuelle tuilée de domaine D. Les tuiles i ne se chevauchent pas et la réunion de tous les domaines Di des tuiles est le domaine D.
 CTiledImageAdapter est une extension de CImage.
 
 **Modèles de ce concept**
   
  - c colonnes, l lignes : Di calculés,
- - Di définis explicitement dans une STLVector autorisant ainsi une entière liberté sur la taille et la position des tuiles,
+ - Di définis explicitement dans une STLVector ou STLMap autorisant ainsi une entière liberté sur la taille et la position des tuiles,
  - ...
 
 **Inner type du concept**
@@ -26,7 +26,7 @@ CTiledImageAdapter est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient pas au domaine courant Dc on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. On retourne ensuite dans tous les cas la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy.
+ - `Value operator()(const Point & aPoint) const` : si aPoint n'appartient pas au domaine courant Dc on change le domaine courant (à partir de la liste des Di) afin que aPoint appartienne au domaine courant. On retourne ensuite la valeur de aPoint à partir de l’image obtenue via la fonction `requestImage` de TiledImagePolicy.
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
  - `Domain * nextDomain()` : retourne le domaine Di suivant de Dc
@@ -57,7 +57,7 @@ Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un
 
 **Modèles de ce concept**
   
- - mécanisme de chargement fichier par bloc (ex.: hdf5)
+ - mécanisme de chargement fichier par bloc (ex.: hdf5),
  - image virtuelle implicite,
  - ...
 
