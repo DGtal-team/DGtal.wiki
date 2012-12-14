@@ -32,20 +32,21 @@ CTiledImage est une extension de CImage.
 
 ## CImageCache
 
-**Objectifs**: définit une politique de mémoire cache d'images tuilées ainsi que des fonctions d'accès en lecture, écriture et mise à jour de cache.
+**Objectifs**: définit une politique de mémoire cache d'images ainsi que des fonctions d'accès en lecture, écriture et mise à jour de cache.
 
 **Modèles de ce concept**
   
  Read selectors:
- - simple sauvegarde de la dernière image courante,
- - FIFO (First In First Out),
- - LRU (Least Recently Used) qui mémorise la liste des derniers éléments accédés,
- - sauvegarde de la liste des 8 images voisines (STLMap ?) de la dernière image courante
+ - LAST : sauvegarde la dernière image courante,
+ - FIFO (First In First Out) : efface les images dans l'ordre où elles sont arrivées dans la mémoire cache,
+ - LRU (Least Recently Used) : mémorise la liste des dernières images accédées,
+ - ...
+ - NEIGHBORS : mémorise la liste des 8 images voisines de la dernière image courante ainsi que cette dernière,
  - ...
 
  Write selectors:
- - écriture immédiate (write-through) : la donnée est écrite à la fois dans le cache et dans la mémoire principale,
- - écriture différée (write-back) : l'information n'est écrite dans la mémoire principale que lorsque la ligne disparaît du cache.
+ - écriture immédiate (write-through) : donnée écrite à la fois dans le cache et dans la mémoire principale,
+ - écriture différée (write-back) : donnée écrite dans la mémoire principale que lorsque l'image disparaît du cache.
 
 **Inner type du concept**
  - `Domain`: type du domaine
@@ -59,7 +60,7 @@ CTiledImage est une extension de CImage.
 
 ## CImageFactory
 
-**Objectifs**: retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value).
+**Objectifs**: retourne une image DGtal. Doit avoir une méthode `requestImage` qui étant donné un domaine, retourne un pointeur vers un conteneur d'image associant les points du domaine à des valeurs à ces points (Domaine x Value). Doit également avoir une méthode `writeImage` pour mettre à jour le conteneur d'image.
 
 **Modèles de ce concept**
   
@@ -74,6 +75,7 @@ CTiledImage est une extension de CImage.
 **Interface**
  - constructor
  - `Image * requestImage(const Domain &aDomain)` 
+ - `writeImage(const Image &aImage)` 
 
 ## Examples of models
 
