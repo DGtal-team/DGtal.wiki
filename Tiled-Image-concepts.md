@@ -40,7 +40,7 @@ CTiledImage est une extension de CImage.
 ***Read selectors:***
  - LAST : sauvegarde la dernière image courante,
  - FIFO (First In First Out) : efface les images dans l'ordre où elles sont arrivées dans la mémoire cache,
- - LRU (Least Recently Used) : mémorise la liste des dernières images accédées,
+ - LRU (Least Recently Used) : remplace l'image utilisée la moins récemment afin de garder les images récemment utilisées,
  - ...
  - NEIGHBORS : mémorise la liste des 8 images voisines de la dernière image courante ainsi que cette dernière,
  - ...
