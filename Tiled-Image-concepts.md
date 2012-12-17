@@ -57,7 +57,7 @@ CTiledImage est une extension de CImage.
  - constructor
  - `bool read(const Point &aPoint, Value &aValue) const` : si aPoint appartient à une image du cache, la fonction retourne true et aValue contient la valeur de aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
  - `bool write(const Point &aPoint, const Value &aValue)` : si aPoint appartient à une image du cache, la fonction retourne true et aValue est écrite pour le point aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
- - `update(const Domain &aDomain)` : met en cache l'image de domaine aDomain en appliquant la politique de cache
+ - `update(const Domain &aDomain)` : met en cache l'image de domaine aDomain en appliquant la politique de cache (cf. read selectors)
 
 ## CImageFactory
 
