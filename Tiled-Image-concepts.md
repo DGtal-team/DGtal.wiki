@@ -25,7 +25,7 @@ CTiledImage est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(findSubDomain(const Point & aPoint)) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
+ - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(factory.requestImage(findSubDomain(const Point & aPoint))) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
  - `Domain::ConstIterator di`
@@ -57,7 +57,7 @@ CTiledImage est une extension de CImage.
  - constructor
  - `bool read(const Point &aPoint, Value &aValue) const` : si aPoint appartient à une image du cache, la fonction retourne true et aValue contient la valeur de aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
  - `bool write(const Point &aPoint, const Value &aValue)` : si aPoint appartient à une image du cache, la fonction retourne true et aValue est écrite pour le point aPoint. Si aPoint n'appartient pas à une image du cache la fonction retourne false
- - `update(const Domain &aDomain)` : met en cache l'image de domaine aDomain en appliquant la politique de cache (cf. read selectors)
+ - `update(Image &anImage)` : met en cache l'image en appliquant la politique de cache pour savoir quoi faire du cache précédent (cf. read selectors)
 
 ## CImageFactory
 
