@@ -14,8 +14,8 @@ CTiledImage est une extension de CImage.
  - ...
 
 **Inner type du concept**
- - `ImageCache`: type de cache (cf. CImageCache ci-dessous)
- - `ImageFactory`: type de factory (cf. CImageFactory ci-dessous)
+ - `imageCache`: type de cache (cf. CImageCache ci-dessous)
+ - `imageFactory`: type de factory (cf. CImageFactory ci-dessous)
  - `D`: type du domaine de l'image virtuelle tout entière
 
 **Interface**
