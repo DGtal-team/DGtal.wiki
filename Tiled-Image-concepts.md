@@ -25,7 +25,7 @@ CTiledImage est une extension de CImage.
  - `ConstRange constRange() const` : parcourt séquentiellement le range des domaines Di
  - `Range range()` : idem
 
- - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(factory.requestImage(findSubDomain(const Point & aPoint))) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
+ - `Value operator()(const Point & aPoint) const` : si imageCache.read(const Point &aPoint, Value &aValue) = true alors retourne aValue, sinon faire: imageCache.update(imageFactory.requestImage(findSubDomain(const Point & aPoint))) puis imageCache.read(const Point &aPoint, Value &aValue) pour retourner aValue
  - `setValue(const Point &aPoint, const Value &aValue)` : idem pour l'écriture de aValue pour aPoint
 
  - `Domain::ConstIterator di`
