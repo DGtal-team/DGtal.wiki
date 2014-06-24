@@ -1,4 +1,3 @@
-
 * Input -> Digital Object 
 
-* Output -> Digital Obect 
+* Output -> Digital Object 
