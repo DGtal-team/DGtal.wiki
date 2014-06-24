@@ -4,9 +4,12 @@
  * Input I -> Digital Object 
  * Output O -> Digital Object
  * p in O => p in I 
-
-* CWeightedSkeletonization -> CSkeletonization, CVertexMap<>
  
+
+* CWeightedSkeletonization -> CSkeletonization, CPointFunctor
+ * inner type Value
+ 
+
 * CHomotopicThinning -> CSkeletonization
  
   * O is homotopic to I
@@ -35,7 +38,6 @@ Examples:
 * guided homotpic thinning == (Object, FAlsePredicate, DT )
 * guided homotpic thinning bis == (Object, FAlsePredicate, DT+thickness )
 * MA guided homotopic == (Object, MA(Object), DT)
-
 
 
 
