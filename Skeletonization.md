@@ -20,7 +20,7 @@
 * Move dgtaltools/homotopic thinning to a DGtal class
 * 
 
-`thinning(Object object, PointPredicate anchorPoints, Image points->scalar )` 
+`thinning(Object object, PointPredicate anchorPoints, CPointFunctor priority )` 
 
 --> sequentiel 
 
