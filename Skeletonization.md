@@ -5,12 +5,10 @@
  * Output O -> Digital Object
  * p in O => p in I 
 
-* CWeightedSkeletonization -> CSkeletonization
- * inner type Scalar
- * SK.weight(const p) const -> Scalar
+* CWeightedSkeletonization -> CSkeletonization, CVertexMap<>
  
 * CHomotopicThinning -> CSkeletonization
-  
+ 
   * O is homotopic to I
 
 * CWeightedHomotopicThinning -> CHomotopicThinning, CWeightedSkeletonizaton
