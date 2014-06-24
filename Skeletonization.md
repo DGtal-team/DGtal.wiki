@@ -1,6 +1,6 @@
 * Input -> Digital Object 
 
-* Output -> Digital Object 
+* Output -> Image (point, scalar) 
 
 
 
@@ -9,7 +9,7 @@
 * Move dgtaltools/homotopic thinning to a DGtal class
 * 
 
-`thinning(Object object, PointPredicate anchorPoints, Image points->scalar <)` 
+`thinning(Object object, PointPredicate anchorPoints, Image points->scalar )` 
 
 --> sequentiel 
 
@@ -24,5 +24,7 @@ Examples:
 * guided homotpic thinning == (Object, FAlsePredicate, DT )
 * guided homotpic thinning bis == (Object, FAlsePredicate, DT+thickness )
 * MA guided homotopic == (Object, MA(Object), DT)
+
+
 
 
