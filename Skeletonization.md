@@ -1,6 +1,19 @@
-* Input -> Digital Object 
+# Concept "Skeletonization"
 
-* Output -> Image (point, scalar) 
+* CSkeletonization
+ * Input I -> Digital Object 
+ * Output O -> Digital Object
+ * p in O => p in I 
+
+* CWeightedSkeletonization -> CSkeletonization
+ * inner type Scalar
+ * SK.weight(const p) const -> Scalar
+ 
+* CHomotopicThinning -> CSkeletonization
+  
+  * O is homotopic to I
+
+* CWeightedHomotopicThinning -> CHomotopicThinning, CWeightedSkeletonizaton
 
 
 
