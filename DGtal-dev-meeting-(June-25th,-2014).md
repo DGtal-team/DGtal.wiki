@@ -78,7 +78,32 @@
 
 
 ## Shapes package
+
+- rename Shapes to Shapes and Digitization (if other digitization schemes are implemented)
+- ShapeFactory
+  - Action (S1) remove it
+  - Action (S2) refactor ShapeFactory to really produce shapes according parameters
+  - Action (?) create object facade to many shape types
+
+- shapes:
+  - Action () : add list of implicit/parametric shapes
+  - think again about concepts
+  - half-planes, rotations/affine transformations (do we keep strong typing here)
+  - add 3D (euclidean or digital) curves
+  - Action (S) add principal curvatures and directions (to implicit polynomial shape)
+
+- mesh:
+  - add a user documentation for Mesh
+  - Action (S1) MeshHelper to build a mesh from a digital surface (primal and dual mesh)
+
+- digitization:
+  - Action (M)  other digitization schemes
+  - Action (?) 2d and 3d curve digitization scheme
+
+
 ## Topology package
+
+
 ## Graph package
 ## Mathematical package
 ## Image package
