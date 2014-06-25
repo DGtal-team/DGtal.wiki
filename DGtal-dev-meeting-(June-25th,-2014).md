@@ -47,7 +47,7 @@
   - EigenDecomposition (package math)
   - no usual linear transformation
   - but package dec is coming with a linalg package (based on Eigen library)
-  - Action (S0) : wait for David
+  - everything except PointVector moved to math/linalg package.
 
 - sets, domains 
   - characteristic set concept
@@ -121,11 +121,37 @@
   - (VL) persistent homology
 
 
-
 ## Graph package
 
+- dependency to Lemon for graph algorithms
+  - wrapper (DGtal graph to Lemon graph)
+  - doc, examples
+
+- boost::graph
+  - DigitalSurface is wrapped for boost::graph
+  - Action (M) wrap Object
+
+- algorithms
+  - (S) add watershed
+  
+
 ## Mathematical package
+
+- statistics
+  - (?) missing user doc for Histogram, Statistic, SimpleRegression
+  - (S) add generic least-square fitting
+
+- linalg
+  - concept CLinearAlgebra : Matrix, Vector, mult 
+  - concepts related to dynamic matrices, vectors and static matrices, vectors.
+  - concept CLinearAlgebraSolver (solve linear problem, factorization)
+  - full model with Eigen
+  - move EigenDecomposition to math/linalg and check concepts.
+
+
 ## Image package
+
+
 ## IO package
 
 # Former feature requests
