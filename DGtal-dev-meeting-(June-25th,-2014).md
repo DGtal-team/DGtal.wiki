@@ -3,9 +3,10 @@
 ## General remarks
 
 - namespace policy
-  - create functors::, gathers all functors/functions into this namespace
+  - create functors::, gathers all functors into this namespace
+  - create functions::, gathers all functions into this namespace
   - remove detail::, keep details::
-  - put all standalone functions into functors:: or details::
+  - put all standalone functions into functions:: or details::
   - question: namespace concepts:: ?
 
 - cpp11 policy
