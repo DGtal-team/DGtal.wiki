@@ -176,6 +176,7 @@
 ## IO package
 
 - export, visualization
+  - Action (M) embedding in Display3D
   - GLFW: to remove dependency with Qt
 
 - interaction
@@ -184,7 +185,37 @@
 
 # DGtalTools
 
+## Converters
+- RAS
+- (S) 2D vectorization tool
+
+## DistanceTransform
+- (SM) Add DT, RDT, and so-forth
+- change name of LUTxxx
+
+## Estimators
+- are tangentBC and curvatureBC included in 2dLocalEstimators ?
+- refactoring of 2dLocalEstimators and 3dLocalEstimators
+- upgrade vol2normalField with newer estimators
+- add generic3dCurvaturexxx 
+
+## ShapeGenerator
+
+- need 3d vol generator (ball, ellipsoid, etc)
+- implicit polynomial x gridstep -> volume (2d and 3d)
 - tool : mesh x gridstep -> volume
+
+## Visualization
+
+- a simple volume slice viewer
+- a simple image viewer
+
+## Volumetric
+
+-[] vol2off and 3dVolMarchingCubes are the same, keep second in volumetric
+
+
+
 
 
 # Former feature requests
