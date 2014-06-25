@@ -1,6 +1,32 @@
 # Package review
 
+## Base package
 
+- Iterators
+  - some iterators are well standardized (STL/boost + DGtal): GridCurve, DSL, perhaps some image containers)
+  - but most DGtal iterators are not standardized
+  - Action (M1): standardize Image, Domain, DigitalSurface
+
+- "smart" pointers and parameter passing
+  - use ConstAlias, Alias, Clone at most
+  - Action (S2): unify some smart pointers
+  - Action (M1): check other packages (DigitalSurface, etc)
+
+- Functors:
+  - Action (S1) doc on basic functors and functors of other packages.
+
+- Exceptions ?
+  - Action (M2) check some assertions and replace them by exception
+
+## Kernel package
+## Arithmetic package
+## Geometry package
+## Shapes package
+## Topology package
+## Graph package
+## Mathematical package
+## Image package
+## IO package
 
 # Former feature requests
 
