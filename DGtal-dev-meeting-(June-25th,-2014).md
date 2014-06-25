@@ -151,6 +151,16 @@
 
 ## Image package
 
+- image transformations
+  - Action (M) (quasi)affine/rotations/shears
+
+- image processing
+  - concepts : algorithms, morphers, (look at milena)
+  - add image adapters (local neighborhoods)
+  - (S) create other doc page with image adapters
+  - (M) image filtering (FFTw dependency)
+  
+
 
 ## IO package
 
