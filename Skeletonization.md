@@ -34,8 +34,8 @@ constraints:
 
 Examples:
 
-* homotopicThinning == (Object, FalsePredicate, constantmap )
-* guided homotpic thinning == (Object, FAlsePredicate, DT )
+[ ] homotopicThinning == (Object, FalsePredicate, constantmap )
+[ ] guided homotpic thinning == (Object, FAlsePredicate, DT )
 * guided homotpic thinning bis == (Object, FAlsePredicate, DT+thickness )
 * MA guided homotopic == (Object, MA(Object), DT)
 
