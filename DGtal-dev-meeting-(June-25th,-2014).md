@@ -39,8 +39,27 @@
   - Action (M2) check some assertions and replace them by exception
 
 ## Kernel package
+
+- basic linear algebra: for now it is mess
+  - Point and Vector same class
+  - SimpleMatrix (standalone)
+  - EigenDecomposition (package math)
+  - no usual linear transformation
+  - but package dec is coming with a linalg package (based on Eigen library)
+  - Action (S0) : wait for David
+
+- sets, domains 
+  - characteristic set concept
+
 ## Arithmetic package
+
+- no mult and division for continued fractions
+- patterns are defined only in the first quadrant
+- what about nD lattice polytope
+
 ## Geometry package
+
+
 ## Shapes package
 ## Topology package
 ## Graph package
