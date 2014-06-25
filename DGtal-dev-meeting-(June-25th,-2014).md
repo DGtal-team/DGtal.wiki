@@ -170,9 +170,22 @@
   - (S) identity 2-3 image/volume tools and migrate them to huge images
 
 - math morphology
+  - erosion, dilation, opening as image processing algorithms
 
 
 ## IO package
+
+- export, visualization
+  - GLFW: to remove dependency with Qt
+
+- interaction
+  - RIP: OGRE branch
+
+
+# DGtalTools
+
+- tool : mesh x gridstep -> volume
+
 
 # Former feature requests
 
