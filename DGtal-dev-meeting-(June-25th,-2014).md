@@ -54,10 +54,25 @@
 ## Arithmetic package
 
 - no mult and division for continued fractions
-- patterns are defined only in the first quadrant
-- what about nD lattice polytope
+- patterns are defined only in the first quadrant (StandardDSLQ0). Keep that ?
+- what about nD lattice polytope ?
+- link with ArithmeticalDSL, same primitive ? same package ?
 
 ## Geometry package
+
+- primitive / recognition algorithms
+  - Action (S1) : philosophy of primitive / recognition algorithms, concepts, models
+  - Action () : upgrade some recognition algorithms to return primitives: StabbingLineComputer, StabbingCircleComputer,StandardDSS6Computer,OneBalancedWordComputer
+
+- geometric estimators
+  - Action () : documentation for length estimators
+  - upgrade CCurveLocalGeometricEstimator, CGlobalCurveGeometricEstimator, CSegmentComputerEstimator concepts.
+  - Action (S1) : documentation page for estimators, listing them, explaining global philosophy and concepts, with pointers to specialized pages
+  - Action () : upgrade of estimators 
+  - 3d curve ? arbitrary set of points ?
+
+- user tools => DGtalTools
+- package divided into directory according to input. Add digitalset (volume for now), pointcloud ?
 
 
 ## Shapes package
