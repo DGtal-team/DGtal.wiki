@@ -212,8 +212,8 @@
 
 ## Volumetric
 
--[] vol2off and 3dVolMarchingCubes are the same, keep second in volumetric
-
+- [ ] vol2off and 3dVolMarchingCubes are the same, keep second in volumetric
+- [ ] affine transformations
 
 
 
