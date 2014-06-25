@@ -63,6 +63,7 @@
 - primitive / recognition algorithms
   - Action (S1) : philosophy of primitive / recognition algorithms, concepts, models
   - Action () : upgrade some recognition algorithms to return primitives: StabbingLineComputer, StabbingCircleComputer,StandardDSS6Computer,OneBalancedWordComputer
+  - Action (M) : general 3D straight segment primitive (for now only standard DSS 3D)
 
 - geometric estimators
   - Action () : documentation for length estimators
