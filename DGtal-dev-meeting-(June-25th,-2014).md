@@ -73,6 +73,10 @@
   - Action () : upgrade of estimators 
   - 3d curve ? arbitrary set of points ?
 
+- skeletonization / thinning
+  - doc
+  - backport from tools
+
 - user tools => DGtalTools
 - package divided into directory according to input. Add digitalset (volume for now), pointcloud ?
 
@@ -91,6 +95,7 @@
   - half-planes, rotations/affine transformations (do we keep strong typing here)
   - add 3D (euclidean or digital) curves
   - Action (S) add principal curvatures and directions (to implicit polynomial shape)
+  - polytope (with dep)
 
 - mesh:
   - add a user documentation for Mesh
@@ -101,10 +106,24 @@
   - Action (?) 2d and 3d curve digitization scheme
 
 
+
 ## Topology package
+
+- cubical complex
+  - (S) missing CubicalComplex structure, iterators, so on, update KhalimskySpaceND ?
+  - (M) builders of CubicalComplex from set of linels, surfels, digital surfaces
+
+- (M) fast version of KhalimskySpaceND 
+
+- topology invariants (doc)
+  - Action (M) linking number
+  - Action (L) homology generators
+  - (VL) persistent homology
+
 
 
 ## Graph package
+
 ## Mathematical package
 ## Image package
 ## IO package
