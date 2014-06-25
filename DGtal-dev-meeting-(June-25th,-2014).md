@@ -6,6 +6,7 @@
   - create functors::, gathers all functors/functions into this namespace
   - remove detail::, keep details::
   - put all standalone functions into functors:: or details::
+  - question: namespace concepts:: ?
 
 
 ## Base package
