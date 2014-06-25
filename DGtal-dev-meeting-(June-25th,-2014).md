@@ -8,6 +8,17 @@
   - put all standalone functions into functors:: or details::
   - question: namespace concepts:: ?
 
+- cpp11 policy
+  - Action (S1) check cpp11 features we need and check which compilers/version have them.
+
+- feedback from students
+  - lack of documentation
+  - backward compatibility
+  - Action (S1) Beginner's guide to DGtal
+    - look at ITK guide
+    - elementary programs
+    - thematic index pages 
+
 
 ## Base package
 
