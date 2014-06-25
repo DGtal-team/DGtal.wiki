@@ -154,12 +154,22 @@
 - image transformations
   - Action (M) (quasi)affine/rotations/shears
 
+- visiting images
+  - Action (S) update doc on image to point on space Domain iterators when one wish to visit images on subdomains
+  - (S) add example of subdomain traversal for images
+  - question: have specialized span iterators for ImageContainerBySTLVector
+  - smart foreach generic function
+ 
 - image processing
   - concepts : algorithms, morphers, (look at milena)
   - add image adapters (local neighborhoods)
   - (S) create other doc page with image adapters
   - (M) image filtering (FFTw dependency)
   
+- large image handling
+  - (S) identity 2-3 image/volume tools and migrate them to huge images
+
+- math morphology
 
 
 ## IO package
