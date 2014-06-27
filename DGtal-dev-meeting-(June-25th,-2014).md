@@ -21,8 +21,8 @@
     - thematic index pages 
 
  - Changelog
-   - ~~[x] (S) Action Changelog -> Changelog.md ~~
-   - ~~[ ] (S) Action: refactor into "New features / Improvements / Bug fixes"~~
+   - ~~(S) Action Changelog -> Changelog.md~~
+   - ~~(S) Action: refactor into "New features / Improvements / Bug fixes"~~
 
 ## Base package
 
