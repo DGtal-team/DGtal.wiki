@@ -76,6 +76,8 @@
   - [ ] Action () : upgrade of estimators 
   - [ ] 3d curve ? arbitrary set of points ?
 
+- [ ] (S)Volumetric/Distances: update the concepts
+
 - skeletonization / thinning
   - [ ] doc
   - [ ] backport from tools
