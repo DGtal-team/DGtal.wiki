@@ -7,18 +7,8 @@
   - [ ] create functions::, gathers all functions into this namespace
   - [ ] remove detail::, keep details::
   - [ ] put all standalone functions into functions:: or details::
-  -  question: namespace concepts:: ?
-
-     ```DGtal::functions```
-     ```DGtal::functors```
-     ```DGtal::concepts```
-     ```DGtal::details```
-     ```DGtal::experimental::  (concepts/functions/functors/details)```
-     ```DGtal::deprecated::(concepts/functions/functors/details)```
-
-
-  
-
+  -  question: namespace concepts:: ?   ```DGtal::functions```     ```DGtal::functors```     ```DGtal::concepts```
+     ```DGtal::details```     ```DGtal::experimental::  (concepts/functions/functors/details)```     ```DGtal::deprecated::(concepts/functions/functors/details)``` 
 - cpp11 policy
   -  [ ] Action (S1) check cpp11 features we need and check which compilers/version have them.
 
