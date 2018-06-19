@@ -3,9 +3,9 @@
 ## General remarks
 
 - namespace policy
-  - [ ] create functors::, gathers all functors into this namespace
-  - [ ] create functions::, gathers all functions into this namespace
-  - [ ] remove detail::, keep details::
+  - [x] create functors::, gathers all functors into this namespace
+  - [x] create functions::, gathers all functions into this namespace
+  - [x] remove detail::, keep details::
   - [ ] put all standalone functions into functions:: or details::
   -  question: namespace concepts:: ?   ```DGtal::functions```     ```DGtal::functors```     ```DGtal::concepts```
      ```DGtal::details```     ```DGtal::experimental::  (concepts/functions/functors/details)```     ```DGtal::deprecated::(concepts/functions/functors/details)``` 
@@ -57,7 +57,7 @@
 
 ## Arithmetic package
 
-- [ ] no mult and division for continued fractions
+- [ ] ~~no mult and division for continued fractions~~
 - [ ] patterns are defined only in the first quadrant (StandardDSLQ0). Keep that ?
 - what about nD lattice polytope ?
 - link with ArithmeticalDSL, same primitive ? same package ?
@@ -67,7 +67,7 @@
 - primitive / recognition algorithms
   - [ ] Action (S1) : philosophy of primitive / recognition algorithms, concepts, models
   - [ ] Action () : upgrade some recognition algorithms to return primitives: StabbingLineComputer, StabbingCircleComputer,StandardDSS6Computer,OneBalancedWordComputer
-  - [ ] Action (M) : general 3D straight segment primitive (for now only standard DSS 3D)
+  - [x] Action (M) : general 3D straight segment primitive (for now only standard DSS 3D)
 
 - geometric estimators
   - [ ] Action () : documentation for length estimators
@@ -76,11 +76,11 @@
   - [ ] Action () : upgrade of estimators 
   - [ ] 3d curve ? arbitrary set of points ?
 
-- [ ] (S)Volumetric/Distances: update the concepts
+- [x] (S)Volumetric/Distances: update the concepts
 
 - skeletonization / thinning
-  - [ ] doc
-  - [ ] backport from tools
+  - [x] doc
+  - [x] backport from tools
 
 - user tools => DGtalTools
 - [ ] package divided into directory according to input. Add digitalset (volume for now), pointcloud ?
@@ -90,7 +90,7 @@
 
 - rename Shapes to Shapes and Digitization (if other digitization schemes are implemented)
 - ShapeFactory
-  - [ ] Action (S1) remove it
+  - [x] Action (S1) remove it
   - [ ] Action (S2) refactor ShapeFactory to really produce shapes according parameters
   - [ ] Action (?) create object facade to many shape types
 
@@ -103,8 +103,8 @@
   - [ ] polytope (with dep)
 
 - mesh:
-  - [ ] add a user documentation for Mesh
-  - [ ] Action (S1) MeshHelper to build a mesh from a digital surface (primal and dual mesh)
+  - [x] add a user documentation for Mesh
+  - [x] Action (S1) MeshHelper to build a mesh from a digital surface (primal and dual mesh)
 
 - digitization:
   - [ ] Action (M)  other digitization schemes
@@ -115,8 +115,8 @@
 ## Topology package
 
 - cubical complex
-  - [ ] (S) missing CubicalComplex structure, iterators, so on, update KhalimskySpaceND ?
-  - [ ] (M) builders of CubicalComplex from set of linels, surfels, digital surfaces
+  - [x] (S) missing CubicalComplex structure, iterators, so on, update KhalimskySpaceND ?
+  - [x] (M) builders of CubicalComplex from set of linels, surfels, digital surfaces
 
 - [ ] (M) fast version of KhalimskySpaceND 
 
