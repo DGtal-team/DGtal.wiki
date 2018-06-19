@@ -212,12 +212,12 @@
 
 ## Visualization
 
-- [ ] a simple volume slice viewer
-- [ ] a simple image viewer
+- [x] a simple volume slice viewer
+- [x] a simple image viewer
 
 ## Volumetric
 
-- [ ] vol2off and 3dVolMarchingCubes are the same, keep second in volumetric
+- [x] vol2off and 3dVolMarchingCubes are the same, keep second in volumetric
 - [ ] affine transformations
 
 
