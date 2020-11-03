@@ -6,3 +6,9 @@
 - Create DGtal-team account in pypi and testpypi to upload the `dgtal` wheels.
 
 - WIP: Start wrapping kernel or base modules.
+   
+   1. Base
+   2. Kernel
+   3. StdDefs
+   4. Shortcuts
+   5. ShortcutsGeometry
