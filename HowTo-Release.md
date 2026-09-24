@@ -1,4 +1,5 @@
 - create a new branch to prepare the release
+- Add `[rel]` in the PR title for build and run all tests
 - update the `VERSION` file
 - update the `README`
 - check the build with all deps 
