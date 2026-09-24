@@ -1,0 +1,4 @@
+- create a new branch to prepare the release
+- update the `VERSION` file
+- update the `README`
+- check the build with all deps 
