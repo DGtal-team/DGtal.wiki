@@ -4,3 +4,9 @@
 - update the `README`
 - check the build with all deps 
 - Create the release on github with a `v...` tag 
+- Go to the actions "deploy pipy" and run the workflow on the branch `v...`
+- Checkout the code and build the doc
+- Remove the html/Mathjax/.git folder
+- Copy the doc to `/stable` and `v...` in the `doc` folder on dgtal.github.io
+
+- Bump the VERSION in the main for the next beta release
