@@ -3,3 +3,4 @@
 - update the `VERSION` file
 - update the `README`
 - check the build with all deps 
+- Create the release on github with a `v...` tag 
