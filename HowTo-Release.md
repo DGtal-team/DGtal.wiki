@@ -4,6 +4,7 @@
 - update the `README`
 - check the build with all deps 
 - Create the release on github with a `v...` tag 
+- Copy the Zenodo link
 - Go to the actions "deploy pipy" and run the workflow on the branch `v...`
 - Checkout the code and build the doc
 - Remove the html/Mathjax/.git folder
